@@ -1,0 +1,160 @@
+.anthology-page{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;width:100%;min-width:0}
+.anthology-young{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;background:#f5f0e1;border:1px solid #e7dfc8;border-radius:10px}
+.anthology-young p{margin:0;font-size:13px;line-height:1.85;color:#7c7051}
+.anthology-young .text-button{min-height:44px;white-space:nowrap;flex-shrink:0}
+.anthology-controls{background:#f5f7ed;border:1px solid #dce4d0;border-radius:12px;padding:20px;display:grid;gap:14px;min-width:0}
+.anthology-search-row{display:flex;align-items:center;gap:10px;min-width:0}
+.anthology-search{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:#fffef8;border:1px solid #d9e1cc;border-radius:9px;padding:6px 12px;min-height:44px}
+.anthology-search span{font-size:12px;color:#5e724f;white-space:nowrap}
+.anthology-search input{flex:1;min-width:0;border:0;background:none;outline:0;font-size:14px;color:#3f5433;min-height:44px}
+.anthology-search-row .btn{min-height:44px;padding:8px 16px;flex-shrink:0}
+.anthology-selects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.anthology-selects label{display:flex;align-items:center;gap:8px;font-size:12px;color:#5e724f;min-width:0}
+.anthology-selects select{flex:1;min-width:0;min-height:44px;padding:8px 10px;border:1px solid #d9e1cc;border-radius:8px;background:#fffef8;color:#475d3b;font-size:13px}
+.anthology-chip-block{display:grid;gap:8px;min-width:0}
+.anthology-chip-label{font-size:12px;color:#627751;font-weight:500}
+.anthology-collections,.anthology-buckets,.anthology-hot-authors{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.anthology-search-bridge{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:20px;padding:14px 18px;background:#f4f7ec;border:1px solid #dce4d0;border-radius:10px;min-width:0;max-width:100%}
+.anthology-search-bridge p{margin:0;font-size:13px;line-height:1.7;color:#4f6440;min-width:0;overflow-wrap:anywhere}
+.anthology-search-bridge strong{color:#3d5431;font-weight:600}
+.anthology-search-bridge .btn{min-height:44px;flex-shrink:0}
+.anthology-search-bridge button:focus-visible{outline:3px solid #8ea976;outline-offset:3px}
+.anthology-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 13px;border:1px solid #d9e1cc;border-radius:8px;background:#fffef8;color:#5d724e;font-size:12px;line-height:1.4}
+.anthology-chip small{font-size:10px;color:#81926f}
+.anthology-chip.active,.anthology-chip[aria-pressed=true]{background:#edf3e0;border-color:#8ea976;color:#495f3c;font-weight:500}
+.anthology-status-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.anthology-count{margin:0;font-size:12px;color:#667956}
+.anthology-count strong{color:#495f3c;font-weight:600}
+.anthology-status-bar .text-button{min-height:44px;font-size:12px}
+.anthology-grid,.anthology-more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;min-width:0}
+.anthology-card-item{display:flex;flex-direction:column;align-items:stretch;text-align:left;min-width:0;min-height:44px;padding:18px 20px;border:1px solid #dde5d2;border-radius:12px;background:#fffef8;gap:8px}
+.anthology-card-item:hover{background:#f2f6e9;border-color:#b5c79e;transform:translateY(-2px)}
+.anthology-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
+.anthology-card-head h3{margin:0;font-family:var(--serif);font-size:21px;font-weight:500;line-height:1.4;color:#455d37;overflow-wrap:anywhere}
+.anthology-curated-badge{flex-shrink:0;font-size:10px;line-height:1.4;padding:3px 8px;border-radius:999px;background:#edf3e0;color:#546945;border:1px solid #c9d8b4}
+.anthology-card-meta{margin:0;font-size:11px;color:#7a8b6a}
+.anthology-card-preview{margin:2px 0 0;font-family:var(--serif);font-size:15px;line-height:1.75;color:#5d7050;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.anthology-card-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.anthology-empty{grid-column:1/-1;text-align:center;padding:36px 20px;background:#f4f7ec;border:1px solid #dde5d2;border-radius:12px;color:#617452}
+.anthology-empty h2{font-family:var(--serif);font-size:23px;font-weight:500;margin:0 0 8px}
+.anthology-empty p{font-size:13px;margin:0 0 18px}
+.anthology-empty .btn{min-height:44px}
+.anthology-pager{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:8px 0 12px}
+.anthology-pager .btn{min-height:44px;padding:8px 18px}
+.anthology-pager-info{font-size:12px;color:#687958}
+
+.anthology-detail{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;width:100%;max-width:860px;margin:0 auto;min-width:0}
+.anthology-detail-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.anthology-detail-top .text-button,.anthology-detail-top .btn{min-height:44px}
+.anthology-detail-top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.anthology-card{background:#fffef8;border:1px solid #dce4d0;border-radius:14px;padding:26px 28px;display:grid;gap:20px;min-width:0;max-width:100%;box-shadow:0 8px 22px #6b7d540a}
+.anthology-reading-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.anthology-toggle-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.anthology-reading-controls .small-control{min-height:44px;padding:8px 14px;font-size:12px;border-radius:8px;background:#f4f7ec;border:1px solid #d9e1cc;color:#5e724f}
+.anthology-reading-controls .small-control.on{background:#edf3e0;border-color:#8ea976;color:#495f3c;font-weight:500}
+.anthology-card-badge{font-size:11px;color:#7a8b6a}
+.anthology-poem-heading{text-align:center;min-width:0}
+.anthology-poem-heading h1{margin:0;font-family:var(--serif);font-size:31px;font-weight:500;letter-spacing:3px;color:#3d5431;overflow-wrap:anywhere}
+.anthology-poem-heading p{margin:8px 0 0;font-size:12px;letter-spacing:1.5px;color:#788868}
+.anthology-lines{display:flex;flex-direction:column;align-items:center;gap:16px;padding:8px 4px;min-width:0;max-width:100%}
+.anthology-line{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:4px;max-width:100%;min-width:0;padding:4px 8px;border-radius:10px;font-family:var(--serif);font-size:var(--poem-size);line-height:1.6;letter-spacing:2px;color:#364a2d}
+.anthology-line.anthology-line-long{font-size:clamp(19px,2.4vw,var(--poem-size));letter-spacing:1px;line-height:1.75;row-gap:8px;overflow-wrap:anywhere}
+.anthology-line ruby{display:inline-flex;flex-direction:column-reverse;align-items:center;min-width:1em;line-height:1.55}
+.anthology-line rt{display:block;font-family:var(--sans);font-size:10px;font-weight:400;line-height:1.7;height:18px;letter-spacing:0;color:#7b906b}
+.anthology-line rt.pinyin-off{visibility:hidden}
+.anthology-line .punctuation{min-width:.3em;letter-spacing:0;margin-left:-2px}
+.anthology-line .rhythm-break{font-family:var(--sans);font-size:.66em;font-weight:400;line-height:1.55;color:#8a9c77;padding:0 2px;letter-spacing:0;user-select:none;align-self:flex-end}
+.anthology-line .single-line-listen{width:44px;height:44px;min-width:44px;min-height:44px;margin-left:8px;align-self:center}
+.anthology-line.speech-current{background:#edf3e0;box-shadow:0 0 0 4px #edf3e0;color:#4a633a}
+.anthology-line.speech-pending{color:#7a8d64}
+.anthology-listen-tools{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.anthology-listen-tools .btn{min-height:44px;padding:10px 20px}
+.anthology-slow-label,.anthology-export-notes{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 10px;font-size:12px;color:#627553;cursor:pointer}
+.anthology-slow-label input,.anthology-export-notes input{width:16px;height:16px;accent-color:#718856}
+.anthology-bottom-actions,.anthology-nav{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.anthology-bottom-actions .btn,.anthology-nav .btn{min-height:44px}
+.anthology-source{border-top:1px dashed #dde4d1;padding-top:12px;font-size:12px;color:#6e7e5f}
+.anthology-source summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500;color:#556b47}
+.anthology-source p{margin:6px 0 0;line-height:1.85;overflow-wrap:anywhere}
+.anthology-coread{background:#f4f8eb;border:1px solid #dce5ce;border-left:4px solid #8ea976;border-radius:10px;padding:16px 20px}
+.anthology-coread h2{margin:0 0 6px;font-size:14px;color:#4f6440}
+.anthology-coread p{margin:0;font-size:13px;line-height:1.85;color:#5f7350}
+.anthology-same-author{display:grid;gap:14px;min-width:0}
+.anthology-same-author h2{margin:0;font-family:var(--serif);font-size:22px;font-weight:500;color:#465c39}
+
+.anthology-home-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-left:auto}
+.anthology-home-actions .btn{white-space:nowrap}
+.anthology-home-actions .text-button{min-height:44px;font-size:12px}
+.anthology-poet-link{margin-top:8px;min-height:44px;font-size:12px;color:#556b47}
+.book-reading-bar{background:#f5f7ed;border:1px solid #dce4d0;border-radius:12px;padding:14px 18px;display:grid;gap:10px;min-width:0}
+.book-reading-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.book-reading-vol{font-size:11px;padding:3px 9px;border-radius:999px;background:#edf3e0;border:1px solid #c9d8b4;color:#4f6440;white-space:nowrap}
+.book-reading-meta strong{font-size:13px;font-weight:500;color:#3d5431;overflow-wrap:anywhere}
+.book-toc-drawer{border-top:1px dashed #d9e1cc;padding-top:6px;min-width:0}
+.book-toc-drawer summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:12px;font-weight:500;color:#556b47}
+.book-drawer-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;max-height:280px;overflow-y:auto;min-width:0}
+.book-drawer-item{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;min-height:44px;padding:8px 12px;border:1px solid #e2e9d6;border-radius:8px;background:#fffef8;color:#455d37;min-width:0}
+.book-drawer-item:hover{background:#f2f6e9;border-color:#b5c79e}
+.book-drawer-item.current,.book-drawer-item[aria-current=page]{background:#edf3e0;border-color:#8ea976;font-weight:600}
+.book-drawer-num{font-family:Georgia,serif;font-style:italic;font-size:13px;color:#8a9b76}
+.book-drawer-title{font-family:var(--serif);font-size:16px;font-weight:500;overflow-wrap:anywhere}
+.book-drawer-author{font-size:11px;color:#788868;white-space:nowrap}
+
+.poet-anthology{margin-top:34px;padding:22px 24px;background:#f5f7ed;border:1px solid #dce4d0;border-radius:14px;display:grid;gap:16px;min-width:0}
+.poet-anthology-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;min-width:0}
+.poet-anthology-head h2{margin:0;font-family:var(--serif);font-size:22px;font-weight:500;color:#455d37}
+.poet-anthology-head p{margin:6px 0 0;font-size:12px;line-height:1.7;color:#627553}
+.poet-anthology-head .btn{min-height:44px;flex-shrink:0}
+.poet-anthology-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;min-width:0}
+.poet-anthology-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;min-width:0;min-height:44px;padding:14px 16px;border:1px solid #dde5d2;border-radius:10px;background:#fffef8;color:#455d37}
+.poet-anthology-card:hover{background:#f2f6e9;border-color:#b5c79e;transform:translateY(-2px)}
+.poet-anthology-card strong{font-family:var(--serif);font-size:17px;font-weight:500;color:#3d5431;overflow-wrap:anywhere}
+.poet-anthology-card small{font-size:11px;color:#788868}
+.poet-anthology-card span{font-family:var(--serif);font-size:13px;color:#5d7050;overflow-wrap:anywhere}
+.poet-anthology button:focus-visible{outline:3px solid #8ea976;outline-offset:3px}
+
+.anthology-page button:focus-visible,.anthology-page input:focus-visible,.anthology-page select:focus-visible,
+.anthology-detail button:focus-visible,.anthology-detail input:focus-visible,.anthology-detail summary:focus-visible{
+  outline:3px solid #8ea976;
+  outline-offset:3px;
+}
+
+@media(max-width:1100px){
+  .anthology-grid,.anthology-more-grid,.poet-anthology-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .anthology-selects{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:720px){
+  .anthology-home-actions{margin-left:0;margin-top:16px}
+  .anthology-young{flex-direction:column;align-items:flex-start}
+  .anthology-controls{padding:14px}
+  .anthology-search-row{flex-wrap:wrap}
+  .anthology-search{flex-basis:100%}
+  .anthology-selects{grid-template-columns:1fr}
+  .anthology-grid,.anthology-more-grid,.poet-anthology-grid{grid-template-columns:1fr;gap:14px}
+  .poet-anthology{padding:16px 14px}
+  .poet-anthology-head .btn{width:100%}
+  .book-reading-bar{padding:12px 14px}
+  .book-drawer-item{padding:8px 10px}
+  .anthology-card{padding:18px 12px}
+  .anthology-poem-heading h1{font-size:25px;letter-spacing:2px}
+  .anthology-lines{gap:14px;padding:4px 0}
+  .anthology-line,.anthology-line.anthology-line-long{font-size:clamp(17px,5vw,var(--poem-size));gap:2px;letter-spacing:0;padding:4px 2px}
+  .anthology-line ruby{min-width:.92em}
+  .anthology-line rt{font-size:9px;height:16px}
+  .anthology-line .punctuation{min-width:.25em;margin-left:0}
+  .anthology-line .rhythm-break{font-size:12px;padding:0 1px}
+  .anthology-line .single-line-listen{margin-left:4px}
+  .anthology-nav .btn{width:100%}
+  .anthology-search-bridge{flex-direction:column;align-items:flex-start;padding:14px}
+  .anthology-search-bridge .btn{width:100%}
+}
+
+@media print{
+  .anthology-young,.anthology-controls,.anthology-status-bar,.anthology-pager,
+  .anthology-detail-top,.book-reading-bar,.anthology-poet-link,.poet-anthology,
+  .anthology-reading-controls,.anthology-listen-tools,
+  .speech-status,.single-line-listen,.anthology-bottom-actions,.anthology-nav,
+  .anthology-same-author,.rhythm-break{display:none!important}
+  .anthology-card{border:0;box-shadow:none;padding:0}
+}

@@ -1,0 +1,268 @@
+{
+  "sourceDatabase": "E:\\Workspace_AI\\Hermes\\chinese-poetry\\data\\poetry.db",
+  "sourceCount": 345307,
+  "exportedCount": 30,
+  "sourceUnmodified": true,
+  "sourceSize": 279543808,
+  "records": [
+    {
+      "poemId": "p01",
+      "displayTitle": "春晓",
+      "id": 346448,
+      "title": "春晓",
+      "collection": "唐诗三百首",
+      "edits": []
+    },
+    {
+      "poemId": "p02",
+      "displayTitle": "咏鹅",
+      "id": 288526,
+      "title": "咏鹅",
+      "collection": "全唐诗",
+      "edits": []
+    },
+    {
+      "poemId": "p03",
+      "displayTitle": "静夜思",
+      "id": 346098,
+      "title": "静夜思",
+      "collection": "名篇精选",
+      "edits": []
+    },
+    {
+      "poemId": "p04",
+      "displayTitle": "登鹳雀楼",
+      "id": 346688,
+      "title": "登鹳雀楼",
+      "collection": "唐诗三百首",
+      "edits": []
+    },
+    {
+      "poemId": "p05",
+      "displayTitle": "小池",
+      "id": 45455,
+      "title": "小池",
+      "collection": "全宋诗",
+      "edits": []
+    },
+    {
+      "poemId": "p06",
+      "displayTitle": "江雪",
+      "id": 346531,
+      "title": "江雪",
+      "collection": "唐诗三百首",
+      "edits": []
+    },
+    {
+      "poemId": "p07",
+      "displayTitle": "山行",
+      "id": 275794,
+      "title": "山行",
+      "collection": "全唐诗",
+      "edits": []
+    },
+    {
+      "poemId": "p08",
+      "displayTitle": "村居",
+      "id": 346086,
+      "title": "村居",
+      "collection": "名篇精选",
+      "edits": []
+    },
+    {
+      "poemId": "p09",
+      "displayTitle": "所见",
+      "id": 346087,
+      "title": "所见",
+      "collection": "名篇精选",
+      "edits": []
+    },
+    {
+      "poemId": "p10",
+      "displayTitle": "望庐山瀑布",
+      "id": 310299,
+      "title": "望庐山瀑布水二首·其二",
+      "collection": "全唐诗",
+      "edits": []
+    },
+    {
+      "poemId": "p11",
+      "displayTitle": "早发白帝城",
+      "id": 346654,
+      "title": "早发白帝城",
+      "collection": "唐诗三百首",
+      "edits": []
+    },
+    {
+      "poemId": "p12",
+      "displayTitle": "赠汪伦",
+      "id": 310005,
+      "title": "赠汪伦",
+      "collection": "全唐诗",
+      "edits": []
+    },
+    {
+      "poemId": "p13",
+      "displayTitle": "九月九日忆山东兄弟",
+      "id": 346475,
+      "title": "九月九日忆山东兄弟",
+      "collection": "唐诗三百首",
+      "edits": []
+    },
+    {
+      "poemId": "p14",
+      "displayTitle": "寻隐者不遇",
+      "id": 346510,
+      "title": "寻隐者不遇",
+      "collection": "唐诗三百首",
+      "edits": []
+    },
+    {
+      "poemId": "p15",
+      "displayTitle": "梅花",
+      "id": 180758,
+      "title": "梅花",
+      "collection": "全宋诗",
+      "edits": []
+    },
+    {
+      "poemId": "p16",
+      "displayTitle": "元日",
+      "id": 346192,
+      "title": "元日",
+      "collection": "千家诗",
+      "edits": []
+    },
+    {
+      "poemId": "p17",
+      "displayTitle": "赋得古原草送别",
+      "id": 346507,
+      "title": "赋得古原草送别",
+      "collection": "唐诗三百首",
+      "edits": []
+    },
+    {
+      "poemId": "p18",
+      "displayTitle": "回乡偶书",
+      "id": 299716,
+      "title": "回乡偶书二首·其一",
+      "collection": "全唐诗",
+      "edits": [
+        {
+          "original": "乡音难改鬓毛衰",
+          "display": "乡音无改鬓毛衰",
+          "reason": "采用儿童常见通行本措辞，保留原库异文供追溯"
+        }
+      ]
+    },
+    {
+      "poemId": "p19",
+      "displayTitle": "游子吟",
+      "id": 346599,
+      "title": "游子吟",
+      "collection": "唐诗三百首",
+      "edits": []
+    },
+    {
+      "poemId": "p20",
+      "displayTitle": "绝句",
+      "id": 346201,
+      "title": "绝句",
+      "collection": "千家诗",
+      "edits": []
+    },
+    {
+      "poemId": "p21",
+      "displayTitle": "鹿柴",
+      "id": 346470,
+      "title": "辋川集 鹿柴",
+      "collection": "唐诗三百首",
+      "edits": []
+    },
+    {
+      "poemId": "p22",
+      "displayTitle": "望天门山",
+      "id": 310312,
+      "title": "望天门山",
+      "collection": "全唐诗",
+      "edits": [
+        {
+          "original": "碧水东流至北回",
+          "display": "碧水东流至此回",
+          "reason": "采用儿童常见通行本措辞，保留原库异文供追溯"
+        }
+      ]
+    },
+    {
+      "poemId": "p23",
+      "displayTitle": "题西林壁",
+      "id": 194584,
+      "title": "题西林壁",
+      "collection": "全宋诗",
+      "edits": [
+        {
+          "original": "远近高低总不同",
+          "display": "远近高低各不同",
+          "reason": "采用儿童常见通行本措辞，保留原库异文供追溯"
+        }
+      ]
+    },
+    {
+      "poemId": "p24",
+      "displayTitle": "惠崇春江晚景",
+      "id": 194757,
+      "title": "惠崇春江晚景二首·其一",
+      "collection": "全宋诗",
+      "edits": []
+    },
+    {
+      "poemId": "p25",
+      "displayTitle": "悯农（其二）",
+      "id": 273103,
+      "title": "古风二首·其二",
+      "collection": "全唐诗",
+      "edits": []
+    },
+    {
+      "poemId": "p26",
+      "displayTitle": "风",
+      "id": 277987,
+      "title": "风",
+      "collection": "全唐诗",
+      "edits": []
+    },
+    {
+      "poemId": "p27",
+      "displayTitle": "古朗月行（节选）",
+      "id": 309708,
+      "title": "古朗月行",
+      "collection": "全唐诗",
+      "edits": [],
+      "excerpt": "本页节选原诗前 4 句，未展示后文。"
+    },
+    {
+      "poemId": "p28",
+      "displayTitle": "江南",
+      "id": 346974,
+      "title": "江南",
+      "collection": "名篇精选",
+      "edits": []
+    },
+    {
+      "poemId": "p29",
+      "displayTitle": "绝句（迟日江山丽）",
+      "id": 257655,
+      "title": "绝句二首·其一",
+      "collection": "全唐诗",
+      "edits": []
+    },
+    {
+      "poemId": "p30",
+      "displayTitle": "独坐敬亭山",
+      "id": 346106,
+      "title": "独坐敬亭山",
+      "collection": "千家诗",
+      "edits": []
+    }
+  ]
+}

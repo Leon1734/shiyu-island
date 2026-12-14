@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "age": "7–9",
+  "favorites": [
+    "p02"
+  ],
+  "favoriteChanges": {
+    "p02": {
+      "selected": true,
+      "at": 1792769819145
+    }
+  },
+  "records": {
+    "p01": {
+      "read": false,
+      "understood": false,
+      "mastered": false,
+      "puzzleSolved": true,
+      "reviewed": 0,
+      "lastReviewed": null,
+      "due": null
+    },
+    "p03": {
+      "read": true,
+      "understood": false,
+      "mastered": false,
+      "puzzleSolved": false,
+      "reviewed": 0,
+      "lastReviewed": null,
+      "due": null
+    }
+  },
+  "visits": [
+    "2026-10-23"
+  ],
+  "lastPoem": "p03",
+  "session": {
+    "poemId": "p03",
+    "step": 0,
+    "view": "learn",
+    "at": 1792769821622
+  },
+  "settingsUpdatedAt": 1792769821528,
+  "resetAt": 1792769818586,
+  "preferences": {
+    "pinyin": "on",
+    "fontSize": 38,
+    "slowSpeech": true
+  }
+}

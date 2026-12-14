@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "age": "7–9",
+  "favorites": [
+    "p02"
+  ],
+  "records": {
+    "p11": {
+      "read": true,
+      "understood": true,
+      "mastered": true,
+      "reviewed": 0,
+      "due": "2026-10-24",
+      "lastReviewed": "2026-10-23"
+    },
+    "p02": {
+      "read": true,
+      "understood": false,
+      "mastered": false,
+      "reviewed": 0,
+      "due": null,
+      "lastReviewed": null
+    }
+  },
+  "visits": [
+    "2026-10-22",
+    "2026-10-23"
+  ],
+  "lastPoem": "p11"
+}

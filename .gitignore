@@ -1,0 +1,26 @@
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Logs & temporary files
+*.log
+*.tmp
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Android build intermediates & local signing keys (never commit secrets)
+android/build/
+*.keystore
+*.jks
+*.idsig
+local.properties
+
+# Legacy source archives superseded by Git history & tags
+releases/v0.*-source.zip

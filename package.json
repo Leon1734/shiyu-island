@@ -1,0 +1,8 @@
+{
+  "name": "shiyu-island",
+  "version": "0.25.0",
+  "private": true,
+  "description": "诗屿 · 孩子的第一座诗词小岛",
+  "scripts": { "start": "node server.cjs", "test": "node tests/run.cjs", "build:apk": "node tools/build-android.cjs" },
+  "engines": { "node": ">=18" }
+}

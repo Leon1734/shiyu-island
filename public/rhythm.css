@@ -1,0 +1,45 @@
+.rhythm-break{font-family:var(--sans);font-size:.66em;font-weight:400;line-height:1;color:#8a9c77;padding:0 2px;letter-spacing:0;user-select:none;align-self:center}
+.rhythm-role{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;align-self:center;font-family:var(--sans);font-size:11px;font-weight:500;line-height:1.2;letter-spacing:0;padding:3px 8px;border-radius:999px;border:1px solid #d5dec7;margin-right:4px}
+.rhythm-role-adult{background:#edf3e0;color:#546945;border-color:#cbd8b8}
+.rhythm-role-child{background:#fffef8;color:#6b805c;border-color:#d6dfc7}
+.rhythm-role-together{background:#f5efe0;color:#7a6b46;border-color:#dfd5b9}
+.poem-line.rhythm-active{background:#edf3e0;border-radius:10px;box-shadow:0 0 0 6px #edf3e0}
+.rhythm-bar{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:-8px 16px 14px}
+.rhythm-bar .small-control{min-height:34px;padding:6px 11px;font-size:11px}
+.rhythm-bar .small-control.on{background:#edf3e0;color:#546945;border-color:#bfd0a8}
+.rhythm-panel{border:1px solid #e0e5d6;border-radius:11px;background:#fffef8;margin:22px 0;overflow:hidden}
+.rhythm-panel>summary{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:16px 20px;color:#556b47;font-size:14px;font-weight:500;line-height:1.6;cursor:pointer;min-height:52px;background:#f6f9f0}
+.rhythm-panel>summary small{font-size:11px;font-weight:400;color:#7a8b6a}
+.rhythm-panel[open]>summary{border-bottom:1px solid #e0e5d6}
+.rhythm-panel>summary:focus-visible{outline:3px solid #8ea976;outline-offset:-4px;border-radius:9px}
+.rhythm-panel-body{padding:18px 20px;display:grid;gap:16px}
+.rhythm-section-label{display:block;font-size:12px;font-weight:500;color:#6b805c;margin-bottom:8px}
+.rhythm-breaks-btn,.rhythm-mode-btn,.rhythm-turn-btn{border:1px solid #d9e1cc;border-radius:8px;background:#fffef8;color:#6b805c;font-size:12px;padding:8px 13px;min-height:40px}
+.rhythm-breaks-btn[aria-pressed=true],.rhythm-mode-btn[aria-pressed=true],.rhythm-turn-btn[aria-pressed=true]{background:#edf3e0;border-color:#8ea976;color:#4f6440;font-weight:500}
+.rhythm-mode-group,.rhythm-turn-list{display:flex;flex-wrap:wrap;gap:8px}
+.rhythm-turn-card{background:#edf3e0;border:1px solid #d7e1c8;border-radius:10px;padding:14px 16px}
+.rhythm-turn-status{font-size:13px;font-weight:500;color:#4f6440;margin:0 0 10px}
+.rhythm-turn-status:focus{outline:2px solid #8ea976;outline-offset:3px;border-radius:4px}
+.rhythm-beats{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--serif);font-size:21px;line-height:1.5;color:#495f3c;background:#fffef8;border:1px solid #e0e5d6;border-radius:8px;padding:10px 14px;margin-bottom:12px}
+.rhythm-beat-sep{font-family:var(--sans);font-size:13px;color:#8da07a}
+.rhythm-turn-actions{display:flex;flex-wrap:wrap;gap:8px}
+.rhythm-turn-actions .btn{min-height:40px;padding:8px 14px;font-size:12px}
+.rhythm-turn-actions [data-action=rhythm-speak][aria-pressed=true]{background:#6b805c;border-color:#6b805c;color:#fffef8}
+.rhythm-age-tip{font-size:13px;line-height:1.85;color:#5e724f;background:#f4f8eb;border-left:3px solid #a8ba90;padding:10px 14px;border-radius:0 8px 8px 0;margin:0}
+.rhythm-note{font-size:11px;line-height:1.85;color:#78886b;margin:0}
+.rhythm-panel button:focus-visible,.rhythm-bar button:focus-visible{outline:3px solid #8ea976;outline-offset:3px}
+@media(max-width:720px){
+ .poem-line.has-rhythm{font-size:clamp(16px,4.9vw,var(--poem-size));gap:1px;letter-spacing:0}
+ .poem-line.has-rhythm .rhythm-role{font-size:10px;padding:2px 5px;margin-right:2px}
+ .poem-line.has-rhythm .rhythm-break{font-size:12px;padding:0}
+ .poem-line.has-rhythm .punctuation{margin-left:-2px}
+ .poem-line.has-rhythm .single-line-listen{margin-left:4px}
+ .poem-line.rhythm-active{box-shadow:0 0 0 4px #edf3e0}
+ .rhythm-panel>summary{padding:14px 16px}
+ .rhythm-panel-body{padding:15px}
+ .rhythm-beats{font-size:18px;padding:9px 12px}
+}
+@media print{
+ .rhythm-break,.rhythm-bar,.rhythm-role,.rhythm-panel{display:none!important}
+ .poem-line.rhythm-active{background:none!important;box-shadow:none!important}
+}

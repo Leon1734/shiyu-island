@@ -1,0 +1,491 @@
+{
+  "sourceDatabase": "E:\\Workspace_AI\\Hermes\\chinese-poetry\\data\\poetry.db",
+  "sourceSize": 279547904,
+  "sourceUnmodified": true,
+  "collection": "启蒙古文",
+  "exportedCount": 30,
+  "mengxueCount": 16,
+  "guwenCount": 14,
+  "records": [
+    {
+      "id": "c001",
+      "title": "三字经 · 开篇立志",
+      "sourceTable": "poems",
+      "sourceId": 346078,
+      "sourceTitle": "三字经",
+      "sourceAuthor": "王应麟",
+      "normalizedAuthor": "王应麟",
+      "form": "蒙学",
+      "lineCount": 14,
+      "excerpt": "节选《三字经》开篇第 1–7 句（人之初至不知义）。",
+      "edits": [
+        {
+          "field": "content",
+          "original": "茍不教",
+          "normalized": "苟不教",
+          "reason": "统一异体字“茍”为规范字“苟”"
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "title": "三字经 · 孝悌勤学",
+      "sourceTable": "poems",
+      "sourceId": 346078,
+      "sourceTitle": "三字经",
+      "sourceAuthor": "王应麟",
+      "normalizedAuthor": "王应麟",
+      "form": "蒙学",
+      "lineCount": 8,
+      "excerpt": "节选《三字经》第 8–11 句（为人子至识某文）。",
+      "edits": []
+    },
+    {
+      "id": "c003",
+      "title": "三字经 · 三才四季",
+      "sourceTable": "poems",
+      "sourceId": 346078,
+      "sourceTitle": "三字经",
+      "sourceAuthor": "王应麟",
+      "normalizedAuthor": "王应麟",
+      "form": "蒙学",
+      "lineCount": 10,
+      "excerpt": "节选《三字经》数名、三才、三光、四季、四方与五行句。",
+      "edits": []
+    },
+    {
+      "id": "c004",
+      "title": "三字经 · 勤学励志",
+      "sourceTable": "poems",
+      "sourceId": 346078,
+      "sourceTitle": "三字经",
+      "sourceAuthor": "王应麟",
+      "normalizedAuthor": "王应麟",
+      "form": "蒙学",
+      "lineCount": 16,
+      "excerpt": "节选《三字经》古人勤学典故与劝学警句 8 组。",
+      "edits": [
+        {
+          "field": "content",
+          "original": "茍不学",
+          "normalized": "苟不学",
+          "reason": "统一异体字“茍”为规范字“苟”"
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "title": "千字文 · 天地宇宙",
+      "sourceTable": "poems",
+      "sourceId": 346077,
+      "sourceTitle": "千字文",
+      "sourceAuthor": "周兴嗣",
+      "normalizedAuthor": "周兴嗣",
+      "form": "蒙学",
+      "lineCount": 9,
+      "excerpt": "节选《千字文》开篇 18 句（天地玄黄至鳞潜羽翔），以顿号/逗号与句号断句。",
+      "edits": [
+        {
+          "field": "punctuation",
+          "original": "无标点分句",
+          "normalized": "两句一联补齐逗号与句号",
+          "reason": "便于儿童按对偶停顿朗读"
+        }
+      ]
+    },
+    {
+      "id": "c006",
+      "title": "千字文 · 德行修身",
+      "sourceTable": "poems",
+      "sourceId": 346077,
+      "sourceTitle": "千字文",
+      "sourceAuthor": "周兴嗣",
+      "normalizedAuthor": "周兴嗣",
+      "form": "蒙学",
+      "lineCount": 12,
+      "excerpt": "节选《千字文》修身惜时 24 句（盖此身发至寸阴是竞），加现代标点断句。",
+      "edits": [
+        {
+          "field": "punctuation",
+          "original": "无标点分句",
+          "normalized": "两句一联补齐逗号与句号",
+          "reason": "便于儿童按对偶停顿朗读"
+        }
+      ]
+    },
+    {
+      "id": "c007",
+      "title": "千字文 · 居家孝友",
+      "sourceTable": "poems",
+      "sourceId": 346077,
+      "sourceTitle": "千字文",
+      "sourceAuthor": "周兴嗣",
+      "normalizedAuthor": "周兴嗣",
+      "form": "蒙学",
+      "lineCount": 9,
+      "excerpt": "节选《千字文》居家孝友与交友箴规 18 句，加现代标点断句。",
+      "edits": [
+        {
+          "field": "punctuation",
+          "original": "无标点分句",
+          "normalized": "两句一联补齐逗号与句号",
+          "reason": "便于儿童按对偶停顿朗读"
+        }
+      ]
+    },
+    {
+      "id": "c008",
+      "title": "弟子规 · 总叙与入则孝",
+      "sourceTable": "poems",
+      "sourceId": 346075,
+      "sourceTitle": "弟子规",
+      "sourceAuthor": "李毓秀",
+      "normalizedAuthor": "李毓秀",
+      "form": "蒙学",
+      "lineCount": 20,
+      "excerpt": "节选《弟子规》总叙及入则孝前 10 行，将原库空格断句规范为逗号、句号。",
+      "edits": [
+        {
+          "field": "punctuation",
+          "original": "空格分隔三字短语",
+          "normalized": "替换为逗号、句号断句",
+          "reason": "确保逐字拼音对齐且朗读停顿自然"
+        }
+      ]
+    },
+    {
+      "id": "c009",
+      "title": "弟子规 · 出则悌与谨信",
+      "sourceTable": "poems",
+      "sourceId": 346075,
+      "sourceTitle": "弟子规",
+      "sourceAuthor": "李毓秀",
+      "normalizedAuthor": "李毓秀",
+      "form": "蒙学",
+      "lineCount": 22,
+      "excerpt": "节选《弟子规》出则悌、谨行与信言 11 行，将原库空格断句规范为逗号、句号。",
+      "edits": [
+        {
+          "field": "punctuation",
+          "original": "空格分隔三字短语",
+          "normalized": "替换为逗号、句号断句",
+          "reason": "确保逐字拼音对齐且朗读停顿自然"
+        }
+      ]
+    },
+    {
+      "id": "c010",
+      "title": "弟子规 · 泛爱众与余力学文",
+      "sourceTable": "poems",
+      "sourceId": 346075,
+      "sourceTitle": "弟子规",
+      "sourceAuthor": "李毓秀",
+      "normalizedAuthor": "李毓秀",
+      "form": "蒙学",
+      "lineCount": 24,
+      "excerpt": "节选《弟子规》泛爱众与余力学文 12 行，将原库空格断句规范为逗号、句号。",
+      "edits": [
+        {
+          "field": "punctuation",
+          "original": "空格分隔三字短语",
+          "normalized": "替换为逗号、句号断句",
+          "reason": "确保逐字拼音对齐且朗读停顿自然"
+        }
+      ]
+    },
+    {
+      "id": "c011",
+      "title": "声律启蒙 · 一东上",
+      "sourceTable": "poems",
+      "sourceId": 346079,
+      "sourceTitle": "声律启蒙",
+      "sourceAuthor": "车万育",
+      "normalizedAuthor": "车万育",
+      "form": "蒙学",
+      "lineCount": 16,
+      "excerpt": "节选《声律启蒙》一东第一段（云对雨至溪边晚钓之翁）。",
+      "edits": []
+    },
+    {
+      "id": "c012",
+      "title": "声律启蒙 · 二冬上",
+      "sourceTable": "poems",
+      "sourceId": 346079,
+      "sourceTitle": "声律启蒙",
+      "sourceAuthor": "车万育",
+      "normalizedAuthor": "车万育",
+      "form": "蒙学",
+      "lineCount": 16,
+      "excerpt": "节选《声律启蒙》二冬第一段（春对夏至嵯峨十二危峰）。",
+      "edits": []
+    },
+    {
+      "id": "c013",
+      "title": "声律启蒙 · 三江上",
+      "sourceTable": "poems",
+      "sourceId": 346079,
+      "sourceTitle": "声律启蒙",
+      "sourceAuthor": "车万育",
+      "normalizedAuthor": "车万育",
+      "form": "蒙学",
+      "lineCount": 16,
+      "excerpt": "节选《声律启蒙》三江第一段（楼对阁至扶疏绿竹正盈窗）。",
+      "edits": []
+    },
+    {
+      "id": "c014",
+      "title": "朱子家训 · 勤俭持家（节选）",
+      "sourceTable": "poems",
+      "sourceId": 346084,
+      "sourceTitle": "朱子家训",
+      "sourceAuthor": "朱柏庐",
+      "normalizedAuthor": "朱柏庐",
+      "form": "蒙学",
+      "lineCount": 18,
+      "excerpt": "节选《朱子家训》开篇 8 句（黎明即起至园蔬愈珍馐）。",
+      "edits": []
+    },
+    {
+      "id": "c015",
+      "title": "增广贤文 · 惜时好学（节选）",
+      "sourceTable": "poems",
+      "sourceId": 346083,
+      "sourceTitle": "增广贤文",
+      "sourceAuthor": "佚名",
+      "normalizedAuthor": "佚名",
+      "form": "蒙学",
+      "lineCount": 20,
+      "excerpt": "节选《增广贤文》惜时勤学警句 9 则。",
+      "edits": []
+    },
+    {
+      "id": "c016",
+      "title": "百家姓 · 常见姓氏歌（开篇）",
+      "sourceTable": "poems",
+      "sourceId": 346074,
+      "sourceTitle": "百家姓",
+      "sourceAuthor": "佚名",
+      "normalizedAuthor": "佚名",
+      "form": "蒙学",
+      "lineCount": 8,
+      "excerpt": "节选《百家姓》开篇 8 句 64 个常见姓氏（赵钱孙李至酆鲍史唐）。",
+      "edits": []
+    },
+    {
+      "id": "c017",
+      "title": "论语 · 学而敏行（节选）",
+      "sourceTable": "guwen",
+      "sourceId": 225,
+      "sourceTitle": "《论语》十则",
+      "sourceAuthor": "孔子及弟子",
+      "normalizedAuthor": "孔子及弟子",
+      "form": "古文",
+      "lineCount": 14,
+      "excerpt": "自《《论语》十则》精选 4 则经典章句（学而时习之、温故知新、学思并重、三人行必有我师），去除条号与篇名尾注。",
+      "edits": []
+    },
+    {
+      "id": "c018",
+      "title": "陋室铭",
+      "sourceTable": "guwen",
+      "sourceId": 239,
+      "sourceTitle": "陋室铭",
+      "sourceAuthor": "刘禹锡",
+      "normalizedAuthor": "刘禹锡",
+      "form": "古文",
+      "lineCount": 17,
+      "excerpt": null,
+      "edits": [
+        {
+          "field": "content",
+          "original": "台痕",
+          "normalized": "苔痕",
+          "reason": "校订原库错别字“台痕”为通行本“苔痕”"
+        }
+      ]
+    },
+    {
+      "id": "c019",
+      "title": "爱莲说",
+      "sourceTable": "guwen",
+      "sourceId": 234,
+      "sourceTitle": "爱莲说",
+      "sourceAuthor": "周敦颐",
+      "normalizedAuthor": "周敦颐",
+      "form": "古文",
+      "lineCount": 25,
+      "excerpt": null,
+      "edits": [
+        {
+          "field": "content",
+          "original": "不然",
+          "normalized": "不染",
+          "reason": "校订原库错别字“不然”为通行本“不染”"
+        }
+      ]
+    },
+    {
+      "id": "c020",
+      "title": "记承天寺夜游",
+      "sourceTable": "guwen",
+      "sourceId": 235,
+      "sourceTitle": "记承天寺夜游",
+      "sourceAuthor": "苏轼",
+      "normalizedAuthor": "苏轼",
+      "form": "古文",
+      "lineCount": 14,
+      "excerpt": null,
+      "edits": []
+    },
+    {
+      "id": "c021",
+      "title": "智子疑邻",
+      "sourceTable": "guwen",
+      "sourceId": 228,
+      "sourceTitle": "智子疑邻",
+      "sourceAuthor": "《韩非子》",
+      "normalizedAuthor": "《韩非子》",
+      "form": "古文",
+      "lineCount": 8,
+      "excerpt": null,
+      "edits": []
+    },
+    {
+      "id": "c022",
+      "title": "塞翁失马",
+      "sourceTable": "guwen",
+      "sourceId": 226,
+      "sourceTitle": "塞翁失马",
+      "sourceAuthor": "《淮南子》",
+      "normalizedAuthor": "《淮南子》",
+      "form": "古文",
+      "lineCount": 20,
+      "excerpt": null,
+      "edits": []
+    },
+    {
+      "id": "c023",
+      "title": "孙权劝学",
+      "sourceTable": "guwen",
+      "sourceId": 233,
+      "sourceTitle": "孙权劝学",
+      "sourceAuthor": "<《资治通鉴》",
+      "normalizedAuthor": "司马光《资治通鉴》",
+      "form": "古文",
+      "lineCount": 21,
+      "excerpt": null,
+      "edits": [
+        {
+          "field": "author",
+          "original": "<《资治通鉴》",
+          "normalized": "司马光《资治通鉴》",
+          "reason": "清洗原库作者字段残留尖括号并补全编著者署名"
+        }
+      ]
+    },
+    {
+      "id": "c024",
+      "title": "答谢中书书",
+      "sourceTable": "guwen",
+      "sourceId": 242,
+      "sourceTitle": "答谢中书书",
+      "sourceAuthor": "陶弘景",
+      "normalizedAuthor": "陶弘景",
+      "form": "古文",
+      "lineCount": 15,
+      "excerpt": null,
+      "edits": []
+    },
+    {
+      "id": "c025",
+      "title": "世说新语 · 咏雪",
+      "sourceTable": "guwen",
+      "sourceId": 260,
+      "sourceTitle": "《世说新语》两则",
+      "sourceAuthor": "刘义庆",
+      "normalizedAuthor": "刘义庆",
+      "form": "古文",
+      "lineCount": 9,
+      "excerpt": "取自《《世说新语》两则》第 1 则《咏雪》全则。",
+      "edits": []
+    },
+    {
+      "id": "c026",
+      "title": "世说新语 · 陈太丘与友期行",
+      "sourceTable": "guwen",
+      "sourceId": 260,
+      "sourceTitle": "《世说新语》两则",
+      "sourceAuthor": "刘义庆",
+      "normalizedAuthor": "刘义庆",
+      "form": "古文",
+      "lineCount": 21,
+      "excerpt": "取自《《世说新语》两则》第 2 则《陈太丘与友期行》全则。",
+      "edits": []
+    },
+    {
+      "id": "c027",
+      "title": "桃花源记（节选）",
+      "sourceTable": "guwen",
+      "sourceId": 220,
+      "sourceTitle": "桃花源记",
+      "sourceAuthor": "陶渊明",
+      "normalizedAuthor": "陶渊明",
+      "form": "古文",
+      "lineCount": 31,
+      "excerpt": "节选《桃花源记》开篇至“黄发垂髫，并怡然自乐”（对应通行本前两段渔人初入桃花源部分）。",
+      "edits": [
+        {
+          "field": "content",
+          "original": "彷佛",
+          "normalized": "仿佛",
+          "reason": "统一异体字“彷佛”为现代规范字“仿佛”"
+        },
+        {
+          "field": "content",
+          "original": "衣著",
+          "normalized": "衣着",
+          "reason": "统一通假/异体字“衣著”为现代规范字“衣着”"
+        }
+      ]
+    },
+    {
+      "id": "c028",
+      "title": "小石潭记（节选）",
+      "sourceTable": "guwen",
+      "sourceId": 245,
+      "sourceTitle": "小石潭记",
+      "sourceAuthor": "柳宗元",
+      "normalizedAuthor": "柳宗元",
+      "form": "古文",
+      "lineCount": 26,
+      "excerpt": "节选《小石潭记》前两段（“从小丘西行百二十步”至“似与游者相乐”）。",
+      "edits": []
+    },
+    {
+      "id": "c029",
+      "title": "湖心亭看雪",
+      "sourceTable": "guwen",
+      "sourceId": 261,
+      "sourceTitle": "湖心亭看雪",
+      "sourceAuthor": "张岱",
+      "normalizedAuthor": "张岱",
+      "form": "古文",
+      "lineCount": 27,
+      "excerpt": null,
+      "edits": []
+    },
+    {
+      "id": "c030",
+      "title": "愚公移山（节选）",
+      "sourceTable": "guwen",
+      "sourceId": 256,
+      "sourceTitle": "愚公移山",
+      "sourceAuthor": "《列子》",
+      "normalizedAuthor": "《列子》",
+      "form": "古文",
+      "lineCount": 46,
+      "excerpt": "节选《愚公移山》自开篇至智叟与愚公对话名句“何苦而不平？”。",
+      "edits": []
+    }
+  ]
+}

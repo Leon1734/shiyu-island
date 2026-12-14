@@ -1,0 +1,20 @@
+{
+  "app": "shiyu-studio",
+  "version": 1,
+  "work": {
+    "poem": "p02",
+    "tone": "night",
+    "slots": [
+      null,
+      null,
+      "moon",
+      null,
+      "goose",
+      null,
+      null,
+      null,
+      null
+    ],
+    "words": "我想请月亮听白鹅唱歌。"
+  }
+}

@@ -1,0 +1,6 @@
+*{box-sizing:border-box}
+body{margin:0;padding:25px 12px;background:#e8ede1;font:12px "Microsoft YaHei",sans-serif;color:#6e7e5e}
+header{max-width:390px;display:flex;justify-content:space-between;margin:0 auto 18px;gap:12px}
+a{color:inherit}
+iframe{display:block;width:390px;max-width:100%;height:min(844px,calc(100vh - 100px));min-height:500px;border:0;border-radius:25px;background:#fafbf7;margin:auto;box-shadow:0 20px 65px #52614426;outline:6px solid #fcfdf7}
+@media(max-width:400px){body{padding:14px 0}header{padding:0 16px}iframe{width:100%;height:calc(100vh - 60px);border-radius:0;outline:0}}

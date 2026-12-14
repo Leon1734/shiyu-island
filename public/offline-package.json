@@ -1,0 +1,308 @@
+{
+  "version": "0.25.0",
+  "fingerprint": "547727ba7ca91d12",
+  "assets": [
+    "./",
+    "./index.html",
+    "./styles.css",
+    "./journey.css",
+    "./world.css",
+    "./offline.css",
+    "./poems.js",
+    "./world-data.js",
+    "./art.js",
+    "./logic.js",
+    "./progress-store.js",
+    "./router.js",
+    "./world.js",
+    "./trails.js",
+    "./trails.css",
+    "./nursery.js",
+    "./nursery.css",
+    "./offline.js",
+    "./app.js",
+    "./favicon.svg",
+    "./app-icon.svg",
+    "./manifest.webmanifest",
+    "./icons/icon-192.png",
+    "./icons/icon-512.png",
+    "./mobile-preview.html",
+    "./mobile-preview.css",
+    "./mobile-preview.js",
+    "./paper.js",
+    "./paper.css",
+    "./speech.js",
+    "./speech.css",
+    "./companions.js",
+    "./companions.css",
+    "./lexicon.js",
+    "./lexicon.css",
+    "./word-pictures.js",
+    "./studio.js",
+    "./studio.css",
+    "./rhythm.js",
+    "./rhythm.css",
+    "./pronunciation.js",
+    "./pronunciation.css",
+    "./anthology-data.js",
+    "./classics-data.js",
+    "./appreciation.js",
+    "./appreciation.css",
+    "./anthology.js",
+    "./anthology.css",
+    "./book.js",
+    "./book.css"
+  ],
+  "files": [
+    {
+      "path": "./",
+      "bytes": 2895,
+      "sha256": "07f61dee22032de9669baf1b0d804675a8718da58d83f658f444e02cd81771ce"
+    },
+    {
+      "path": "./index.html",
+      "bytes": 2895,
+      "sha256": "07f61dee22032de9669baf1b0d804675a8718da58d83f658f444e02cd81771ce"
+    },
+    {
+      "path": "./styles.css",
+      "bytes": 40769,
+      "sha256": "160fd2472756ba645d18b70ecfbb7d2e6c62bffb3ad2c8d8cec2d6ff4fc0bcdd"
+    },
+    {
+      "path": "./journey.css",
+      "bytes": 8679,
+      "sha256": "ef26457dc98ac851392e9c9849f3481bfb1dcde2359cd345de6bed4fe7bc697d"
+    },
+    {
+      "path": "./world.css",
+      "bytes": 12470,
+      "sha256": "9e6043d85ca3726b2c01ec4c7dd7f4b2e2dceb194c6dc9ba3499f032c114785b"
+    },
+    {
+      "path": "./offline.css",
+      "bytes": 4052,
+      "sha256": "ed014bd986760ba8d314a825ce53cb85a7a0593263e4f6ae6b258f6a02cfb40c"
+    },
+    {
+      "path": "./poems.js",
+      "bytes": 60772,
+      "sha256": "d6121058cc2128c2e735a8f43178e1c949abc6b79b899fc5d30003b748ca5c1c"
+    },
+    {
+      "path": "./world-data.js",
+      "bytes": 23701,
+      "sha256": "573747c99ed8b8acbfc920e2a0dcfa6a7fd298682c5943201ff2e860b5b6fd5e"
+    },
+    {
+      "path": "./art.js",
+      "bytes": 6954,
+      "sha256": "a6d34899b893341ead66b2fb6043c392f9235dea3355acb6d067d0b8cc82df14"
+    },
+    {
+      "path": "./logic.js",
+      "bytes": 9918,
+      "sha256": "af154327f5620faead887d275e8a095cf2427d09fbeca84d667a10891b4921eb"
+    },
+    {
+      "path": "./progress-store.js",
+      "bytes": 6017,
+      "sha256": "d561a391cff6e0435f61b351a67be39eb2edc91aa38986674f247c64d30468e7"
+    },
+    {
+      "path": "./router.js",
+      "bytes": 9562,
+      "sha256": "a9a56456c72844fbae48a33af2a5c6ac98ec953efcbaf5ae06b520e8fdf0e09b"
+    },
+    {
+      "path": "./world.js",
+      "bytes": 8382,
+      "sha256": "73eb3d45727433c2dce752282c61246db5005bec744db4b7bb4ce17548e70ed5"
+    },
+    {
+      "path": "./trails.js",
+      "bytes": 8262,
+      "sha256": "b0101877e1322deb02ff7c8ad4504391756c8bd77fb68512b03801f8dac8118a"
+    },
+    {
+      "path": "./trails.css",
+      "bytes": 6384,
+      "sha256": "2edbbac42a96a63b10900fc0eec5de7ae6e39f4f67069c4fba33000a180fd5ca"
+    },
+    {
+      "path": "./nursery.js",
+      "bytes": 11593,
+      "sha256": "61fe8f4f0f435f4d0c34a0465bdcf6f8cc5cb1088067abc9ca4509df1860c5d8"
+    },
+    {
+      "path": "./nursery.css",
+      "bytes": 4615,
+      "sha256": "316cb098d94a9c98437566c3a2b8fb5b91b781526ae8c3bd64dae870741d56fe"
+    },
+    {
+      "path": "./offline.js",
+      "bytes": 13925,
+      "sha256": "c0678c666e5b3d5bf1446bb4e9a40a634932bfdfda28da28f02b460f917ed25e"
+    },
+    {
+      "path": "./app.js",
+      "bytes": 93794,
+      "sha256": "37178d8e68c24c3c753be8b0dcb31c230cf0846ff9b548a1dba9f9ee244ee01a"
+    },
+    {
+      "path": "./favicon.svg",
+      "bytes": 352,
+      "sha256": "fe312b489884cecd1b8184dbc68ff204d7be86cd36ad8efdb146d4553b675a27"
+    },
+    {
+      "path": "./app-icon.svg",
+      "bytes": 427,
+      "sha256": "b8a0190f2afeebae3552dbb4954d9e3d308058e3ec838f09b4355782b066ede5"
+    },
+    {
+      "path": "./manifest.webmanifest",
+      "bytes": 525,
+      "sha256": "0d545e500893d4e4007f5a729e252d98da7cda6bf58b528da947ee5279054ce6"
+    },
+    {
+      "path": "./icons/icon-192.png",
+      "bytes": 4254,
+      "sha256": "fff4af83c24faf43255c69d004df904d5e5fe1542fe4764b5e263abe4c1fc4d0"
+    },
+    {
+      "path": "./icons/icon-512.png",
+      "bytes": 15523,
+      "sha256": "215d19987767ec6a72d0e779b2779b749a3535652467d37cfd52075eebbe5b1a"
+    },
+    {
+      "path": "./mobile-preview.html",
+      "bytes": 477,
+      "sha256": "fb63848aeeef6e079d20e59746920d4c5651c7386b3b0fb99aae9d4d8db52510"
+    },
+    {
+      "path": "./mobile-preview.css",
+      "bytes": 602,
+      "sha256": "d8a4a1bddda7a880e8de920f19e26a19e588bb30368387dd35f562d2357aefbc"
+    },
+    {
+      "path": "./mobile-preview.js",
+      "bytes": 557,
+      "sha256": "3e1a3842e6a7edbcefce0136cddb9ebe6c6663d0f3b070a45c468b30b7a8d18d"
+    },
+    {
+      "path": "./paper.js",
+      "bytes": 14236,
+      "sha256": "625f99f91037d82e0fe4caa7f2b0c51ee6585b3817e20cf8d55bb85f7bda8dc9"
+    },
+    {
+      "path": "./paper.css",
+      "bytes": 11428,
+      "sha256": "c28240e71fa14c5ca2b00760a5091cd227fd912f1e11ceff8378924b1289ab71"
+    },
+    {
+      "path": "./speech.js",
+      "bytes": 2400,
+      "sha256": "17841944ea143ab71a19d2377979ae5efa6fedcf8b968324b02d70191642746d"
+    },
+    {
+      "path": "./speech.css",
+      "bytes": 1139,
+      "sha256": "51dea28761590146d32d437447d31094f8100ef63074947368f21e3eb5ddeabc"
+    },
+    {
+      "path": "./companions.js",
+      "bytes": 12760,
+      "sha256": "68ee4cd5ec3cfed9633c882581cfc395ddb423d821bca12324e618f145611541"
+    },
+    {
+      "path": "./companions.css",
+      "bytes": 1777,
+      "sha256": "ed800e3f015d7f75e2f850ada39a11c01c83a972c8749a4f802baf2e833817ae"
+    },
+    {
+      "path": "./lexicon.js",
+      "bytes": 9499,
+      "sha256": "f53593684c22c4271421ae345012a0e1c7b262d6bcef894ccde7cbf0b17b7499"
+    },
+    {
+      "path": "./lexicon.css",
+      "bytes": 7470,
+      "sha256": "3e2fd795ff03d24f3f880546fe6704b026642c79416646ac91d8d1b4b139217e"
+    },
+    {
+      "path": "./word-pictures.js",
+      "bytes": 15991,
+      "sha256": "7caee10d155b7c5c89929bd83305a54322e6e57aee587b53310cbc27fac17f3a"
+    },
+    {
+      "path": "./studio.js",
+      "bytes": 23268,
+      "sha256": "5c4424db2aef2050811e31f02a1fea516cf992ec5e77533c61294bd953af8778"
+    },
+    {
+      "path": "./studio.css",
+      "bytes": 7739,
+      "sha256": "5241ed4620cdf9137dc8460cb0aed8e9b0ff031e93a9acef016efa54c1691220"
+    },
+    {
+      "path": "./rhythm.js",
+      "bytes": 9212,
+      "sha256": "5e069073b11b7a58ba6a468e002f3981d837382d98dc47bba4aefe70ec758c68"
+    },
+    {
+      "path": "./rhythm.css",
+      "bytes": 4130,
+      "sha256": "4ac5cd4c3c2d227cf2661cd480a0a61d8fced4b9528369134b6623a64aba76f6"
+    },
+    {
+      "path": "./pronunciation.js",
+      "bytes": 31494,
+      "sha256": "af62c15023a361e545619cfdd4c04a5d338dc853e0173d1c175e4098340a27ff"
+    },
+    {
+      "path": "./pronunciation.css",
+      "bytes": 2026,
+      "sha256": "f83726e1e4ba4d5a54539d28fab00e50829b75737b6cd595a67ac78872c8a7fe"
+    },
+    {
+      "path": "./anthology-data.js",
+      "bytes": 654640,
+      "sha256": "0612f60457d82b999f7c35993af6e418822c6f2b031972a13566ce07118b51dd"
+    },
+    {
+      "path": "./classics-data.js",
+      "bytes": 41302,
+      "sha256": "cfcecad5bfa87878607ead0a1b28c5cd6d86be748198019b914c3c4cb69e02a6"
+    },
+    {
+      "path": "./appreciation.js",
+      "bytes": 127099,
+      "sha256": "a23281a049f8c9af54f1c7bdd1d2ced6732a85d75b8bbf6a8aa17f0e5a0000e1"
+    },
+    {
+      "path": "./appreciation.css",
+      "bytes": 4604,
+      "sha256": "d671568cd6c3155ceb32ad88eddcd0bc1783fd5bbd0978897415387a9313caad"
+    },
+    {
+      "path": "./anthology.js",
+      "bytes": 38059,
+      "sha256": "bde9c3e2dbb958dad49028738bfdf72eec8bcb24af8ac52be833291c93da95bb"
+    },
+    {
+      "path": "./anthology.css",
+      "bytes": 14106,
+      "sha256": "e6a1e943d1d49e2e4fc4cefe05a99aaaf62806361be1ff6c0dfe9175439c653a"
+    },
+    {
+      "path": "./book.js",
+      "bytes": 35919,
+      "sha256": "8d73fff1fc3f9f082578f226f753231f4b8a25aa6aa4cfc3ad88fca996581b04"
+    },
+    {
+      "path": "./book.css",
+      "bytes": 9126,
+      "sha256": "547688c970e21868c57656c3ec1861cfc670b6a432b88dd79c29bf79e3d30a16"
+    }
+  ]
+}

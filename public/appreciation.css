@@ -1,0 +1,263 @@
+/* Warm paper-card styling for item appreciation and curated-poem extensions. */
+.appreciation-card {
+  background: #fffef8;
+  border: 1px solid #dce4d0;
+  border-left: 4px solid #7f9968;
+  border-radius: 12px;
+  padding: 20px 22px;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 6px 18px #6b7d5408;
+}
+
+.appreciation-card[data-tier="guide"] {
+  border-left-color: #b7ad8e;
+  background: #fdfcf6;
+}
+
+.appreciation-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.appreciation-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #edf3e0;
+  color: #495f3c;
+  border: 1px solid #c9d8b4;
+}
+
+.appreciation-card[data-tier="guide"] .appreciation-badge {
+  background: #f4f0e3;
+  color: #706244;
+  border-color: #dfd5b9;
+}
+
+.appreciation-meta {
+  font-size: 12px;
+  color: #738464;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.appreciation-body {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.appreciation-block {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.appreciation-block h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #475d3b;
+}
+
+.appreciation-block p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.85;
+  color: #556847;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.appreciation-highlights {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.appreciation-hl-item {
+  background: #f6f9f0;
+  border: 1px solid #e1e8d5;
+  border-radius: 8px;
+  padding: 9px 12px;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.appreciation-hl-item dt {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: #3f5534;
+  overflow-wrap: anywhere;
+}
+
+.appreciation-hl-item dd {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.75;
+  color: #5a6d4c;
+  overflow-wrap: anywhere;
+}
+
+.appreciation-author-bio {
+  padding-top: 6px;
+  border-top: 1px dashed #dfe6d3;
+  font-size: 12px;
+  color: #677957;
+}
+
+.appreciation-family {
+  background: #f5f8ed;
+  border: 1px solid #e0e7d4;
+  border-radius: 9px;
+  padding: 12px 14px;
+}
+
+.appreciation-young-tip {
+  margin-top: 4px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: #f7f1e1;
+  border: 1px solid #e6dcc0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #746442;
+}
+
+.appreciation-footnote {
+  margin: 2px 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed #e1e7d6;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #7b8a6b;
+  overflow-wrap: anywhere;
+}
+
+/* Curated poem extension box inside the "解意" learning step. */
+.appreciation-poem-box {
+  margin: 18px 0;
+  background: #fffef8;
+  border: 1px solid #dce4d0;
+  border-radius: 11px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.appreciation-poem-box > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-height: 44px;
+  padding: 12px 16px;
+  background: #f5f8ee;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #495f3c;
+  cursor: pointer;
+}
+
+.appreciation-poem-box[open] > summary {
+  border-bottom: 1px solid #dce4d0;
+  border-radius: 10px 10px 0 0;
+}
+
+.appreciation-poem-box > summary small {
+  font-size: 11px;
+  font-weight: 400;
+  color: #728363;
+  overflow-wrap: anywhere;
+}
+
+.appreciation-poem-box > summary:focus-visible,
+.appreciation-card summary:focus-visible {
+  outline: 3px solid #8ea976;
+  outline-offset: 3px;
+}
+
+.appreciation-poem-body {
+  padding: 16px 18px;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.appreciation-poem-section {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.appreciation-poem-section h4 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4f6640;
+}
+
+.appreciation-poem-section p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.85;
+  color: #5b6d4c;
+  overflow-wrap: anywhere;
+}
+
+.appreciation-poem-prompt {
+  background: #f5f8ed;
+  border: 1px solid #e0e7d4;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+@media (max-width: 720px) {
+  .appreciation-card {
+    padding: 16px 14px;
+    gap: 12px;
+  }
+
+  .appreciation-poem-box > summary {
+    padding: 11px 14px;
+  }
+
+  .appreciation-poem-body {
+    padding: 14px;
+  }
+}
+
+@media print {
+  .appreciation-card {
+    border: 1px solid #d8dfce;
+    border-left-width: 3px;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .appreciation-poem-box {
+    border: 1px solid #d8dfce;
+    break-inside: avoid;
+  }
+
+  .appreciation-footnote {
+    display: none;
+  }
+}
