@@ -160,6 +160,27 @@ try{
  assert(classicPages.includes('启蒙古文 · 本地古文语料 记录 346078')&&classicPages.includes('启蒙古文 · 本地古文语料 记录 239')&&classicPages.includes('启蒙古文 · 本地古文语料 记录 256'));
  assert(classicPages.includes('<ruby>')&&classicPages.includes('<rt>')&&classicPages.includes('不含学习足迹，不计分'));
  assert(P.view({config:{mode:'anthology',ids:[]},anthologyQuery:'lou shi ming',...ashared}).includes('data-paper-id="c018"'));
+
+ // v0.26.0: optional appreciation notes on anthology paper cards
+ const Appreciation=require('../public/appreciation.js');
+ const noteFn=item=>Appreciation.forItem(item,{poems});
+ const noNotes=P.pages({mode:'anthology',ids:['c001','t001'],pinyin:false},ashared);
+ assert(!noNotes.includes('paper-anthology-appreciation')&&noNotes.includes('和家人共读'));
+ const withNotes=P.pages({mode:'anthology',ids:['c001','t001'],pinyin:false},{...ashared,includeNotes:true,noteForItem:noteFn});
+ assert.equal((withNotes.match(/paper-anthology-appreciation/g)||[]).length,2);
+ assert(withNotes.includes('赏析解读')&&withNotes.includes('paper-note-summary')&&withNotes.includes('paper-note-highlights')&&withNotes.includes('paper-note-appreciation')&&withNotes.includes('paper-note-prompt'));
+ const guideItem=items.find(x=>!String(noteFn(x)?.tier||'').startsWith('curated-'));
+ assert(guideItem,'exists non-curated guide item');
+ const guidePage=P.pages({mode:'anthology',ids:[guideItem.id],pinyin:false},{...ashared,includeNotes:true,noteForItem:noteFn});
+ assert(guidePage.includes('阅读导读')&&!guidePage.includes('paper-note-badge">赏析解读'));
+ const notesView=P.view({config:{mode:'anthology',ids:['c001'],pinyin:false},...ashared,includeNotes:true,noteForItem:noteFn});
+ assert(notesView.includes('id="paper-anthology-notes"')&&notesView.includes('checked')&&notesView.includes('附赏析解读'));
+ assert(!P.view({config:{mode:'poem',ids:['p01']},...ashared}).includes('paper-anthology-notes'),'notes toggle only in anthology mode');
+ const xssNote=()=>({isCurated:true,summary:'<script>alert(1)</script>',highlights:[{word:'<b>w</b>',explain:'<img src=x onerror=alert(2)>'}],appreciation:'<svg onload=alert(3)>',familyPrompt:'" onfocus="alert(4)'});
+ const xssNotesDoc=P.exportDocument({mode:'anthology',ids:['c001'],pinyin:false},{...ashared,includeNotes:true,noteForItem:xssNote,css});
+ assert(!/<script|<img|<svg|<b>/i.test(xssNotesDoc),'XSS escaped in note fields');
+ assert(xssNotesDoc.includes('&lt;script&gt;alert(1)&lt;/script&gt;')&&xssNotesDoc.includes('default-src \'none\''));
+
  const classicRoute={mode:'anthology',ids:['c001','c018'],pinyin:true};
  const classicHash=R.encode({page:'paper',paper:classicRoute});
  assert.equal(classicHash,'#/paper?mode=anthology&items=c001%2Cc018&py=1');

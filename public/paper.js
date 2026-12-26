@@ -28,7 +28,18 @@
   const ids=[...new Set(supplied.filter(id=>pool.some(item=>item.id===id)))].slice(0,4);
   return{mode,ids,pinyin:!['guide','words'].includes(mode)&&value.pinyin===true,...(mode==='guide'?{age:Logic.ages.includes(value.age)?value.age:'7–9'}:{})};
  }
- function pages(value,{poems,nursery,guides,lexicon,anthology=[]}){
+ function renderAnthologyNote(note){
+  if(!note||typeof note!=='object')return `<div class="paper-poem-note"><strong>和家人共读</strong><p>可以一人读一句，或挑最喜欢的一句说说画面；不想读完全篇随时可以停下。</p></div>`;
+  const isCurated=note.isCurated===true||(typeof note.tier==='string'&&note.tier.startsWith('curated-'));
+  const badge=isCurated?'赏析解读':'阅读导读';
+  const summaryHtml=note.summary?`<p class="paper-note-summary">${esc(note.summary)}</p>`:'';
+  const highlights=Array.isArray(note.highlights)?note.highlights.filter(h=>h&&typeof h==='object'&&h.word&&h.explain).slice(0,3):[];
+  const highlightsHtml=highlights.length?`<ul class="paper-note-highlights">${highlights.map(h=>`<li><strong>${esc(h.word)}：</strong>${esc(h.explain)}</li>`).join('')}</ul>`:'';
+  const appHtml=note.appreciation?`<p class="paper-note-appreciation"><strong>赏析：</strong>${esc(note.appreciation)}</p>`:'';
+  const promptHtml=note.familyPrompt?`<p class="paper-note-prompt"><strong>共读一问：</strong>${esc(note.familyPrompt)}</p>`:'';
+  return `<div class="paper-poem-note paper-anthology-appreciation"><strong class="paper-note-badge">${badge}</strong>${summaryHtml}${highlightsHtml}${appHtml}${promptHtml}</div>`;
+ }
+ function pages(value,{poems,nursery,guides,lexicon,anthology=[],includeNotes=false,noteForItem=null}){
   const anthologyPool=safeAnthologyPool(anthology);
   const config=normalize(value,poems,nursery.activities,anthologyPool);
   if(config.mode==='family'){
@@ -62,7 +73,8 @@
      const pyRow=Array.isArray(item.pinyin)?item.pinyin[i]:'';
      return `<div class="paper-poem-line">${renderAnthologyLine(line,pyRow,config.pinyin)}</div>`;
     }).join('');
-    return `<section class="paper-sheet paper-poem-sheet paper-anthology-sheet"><header><span>诗屿 · 藏书阁纸上共读卡</span><h2>《${esc(item.title)}》</h2><p>${esc(dynasty)} · ${esc(item.author)} · ${esc(form)}${item.theme?' · '+esc(item.theme):''}</p></header><div class="paper-poem-lines${lines.length>8?' paper-anthology-long':''}">${linesHtml}</div><div class="paper-poem-note"><strong>和家人共读</strong><p>可以一人读一句，或挑最喜欢的一句说说画面；不想读完全篇随时可以停下。</p></div><footer>诗文出处：${esc(collection)} · ${collection==='启蒙古文'?'本地古文语料':'poetry.db'} 记录 ${esc(item.sourceId)}<br>诗屿 · 藏书阁自由翻阅纸卡 · 不含学习足迹，不计分</footer></section>`;
+    const note=includeNotes===true&&typeof noteForItem==='function'?noteForItem(item):null;
+    return `<section class="paper-sheet paper-poem-sheet paper-anthology-sheet"><header><span>诗屿 · 藏书阁纸上共读卡</span><h2>《${esc(item.title)}》</h2><p>${esc(dynasty)} · ${esc(item.author)} · ${esc(form)}${item.theme?' · '+esc(item.theme):''}</p></header><div class="paper-poem-lines${lines.length>8?' paper-anthology-long':''}">${linesHtml}</div>${renderAnthologyNote(note)}<footer>诗文出处：${esc(collection)} · ${collection==='启蒙古文'?'本地古文语料':'poetry.db'} 记录 ${esc(item.sourceId)}<br>诗屿 · 藏书阁自由翻阅纸卡 · 不含学习足迹，不计分</footer></section>`;
    }).join('');
   }
   return config.ids.map(id=>{
@@ -79,7 +91,7 @@
    return foldText([item.title||'',item.author||'',item.authorPinyin||'',item.titlePinyin||'',firstLine].join(' ')).includes(q);
   });
  }
- function view({config,poems,nursery,guides,lexicon,anthology=[],anthologyQuery=''}){
+ function view({config,poems,nursery,guides,lexicon,anthology=[],anthologyQuery='',includeNotes=false,noteForItem=null}){
   const safeAnthology=safeAnthologyPool(anthology);
   const clean=normalize(config,poems,nursery.activities,safeAnthology);
   const cleanQuery=typeof anthologyQuery==='string'?anthologyQuery.slice(0,60):'';
@@ -99,11 +111,11 @@
   }else{
    selectorHtml=pool.map(item=>`<label><input type="checkbox" data-paper-id="${esc(item.id)}" ${clean.ids.includes(item.id)?'checked':''} ${clean.ids.length>=4&&!clean.ids.includes(item.id)?'disabled':''}><span>${esc(clean.mode==='words'?lexicon.entry(item).term:item.title)}${clean.mode!=='family'?`<small>${esc(clean.mode==='words'?'《'+item.title+'》':item.author)}</small>`:''}</span></label>`).join('');
   }
-  return `<div class="page-heading"><span class="eyebrow">A LITTLE POETRY, AWAY FROM THE SCREEN</span><h1>把诗意，带到纸上。</h1><p>选几张卡片，和家人慢慢读、慢慢玩。预览和保存不会增加学习记录。</p></div><section class="paper-controls" aria-label="纸卡设置"><div class="paper-mode" role="group" aria-label="卡片类型"><button data-paper-mode="family" aria-pressed="${clean.mode==='family'}">亲子陪伴卡</button><button data-paper-mode="poem" aria-pressed="${clean.mode==='poem'}">诗文阅读卡</button><button data-paper-mode="guide" aria-pressed="${clean.mode==='guide'}">分龄陪读卡</button><button data-paper-mode="words" aria-pressed="${clean.mode==='words'}">词语小卡</button><button data-paper-mode="anthology" aria-pressed="${clean.mode==='anthology'}">藏书阁共读卡</button></div>${anthologyControlsHtml}<fieldset><legend>选择卡片 · 已选 ${clean.ids.length} / 4 张</legend><div class="paper-selector">${selectorHtml}</div></fieldset>${clean.mode==='guide'?`<label class="paper-guide-age">陪读提示年龄 <select id="paper-guide-age">${Logic.ages.map(age=>`<option value="${age}" ${age===clean.age?'selected':''}>${age} 岁</option>`).join('')}</select></label>`:''}${clean.mode==='poem'||clean.mode==='anthology'?`<label class="paper-pinyin"><input type="checkbox" id="paper-pinyin" ${clean.pinyin?'checked':''}> 阅读卡显示拼音</label>`:''}<div class="paper-buttons"><button class="btn primary" data-action="paper-print" ${clean.ids.length?'':'disabled'}>打印 / 另存 PDF</button><button class="btn secondary" data-action="paper-save" ${clean.ids.length?'':'disabled'}>保存离线卡片</button></div><p class="paper-help">建议 A4 纵向、默认缩放。亲子卡和分龄陪读卡每页两张，诗文卡和藏书阁共读卡每页一首，词语卡每页四张。部分内置浏览器不提供打印窗口，可先保存离线 HTML，再用浏览器打开和打印。文件不含学习足迹。</p></section>${clean.ids.length?`<div class="paper-preview" aria-label="纸卡预览">${pages(clean,{poems,nursery,guides,lexicon,anthology:safeAnthology})}</div>`:'<p class="paper-empty" role="status">先选至少一张卡片，再预览、保存或打印。</p>'}`;
+  return `<div class="page-heading"><span class="eyebrow">A LITTLE POETRY, AWAY FROM THE SCREEN</span><h1>把诗意，带到纸上。</h1><p>选几张卡片，和家人慢慢读、慢慢玩。预览和保存不会增加学习记录。</p></div><section class="paper-controls" aria-label="纸卡设置"><div class="paper-mode" role="group" aria-label="卡片类型"><button data-paper-mode="family" aria-pressed="${clean.mode==='family'}">亲子陪伴卡</button><button data-paper-mode="poem" aria-pressed="${clean.mode==='poem'}">诗文阅读卡</button><button data-paper-mode="guide" aria-pressed="${clean.mode==='guide'}">分龄陪读卡</button><button data-paper-mode="words" aria-pressed="${clean.mode==='words'}">词语小卡</button><button data-paper-mode="anthology" aria-pressed="${clean.mode==='anthology'}">藏书阁共读卡</button></div>${anthologyControlsHtml}<fieldset><legend>选择卡片 · 已选 ${clean.ids.length} / 4 张</legend><div class="paper-selector">${selectorHtml}</div></fieldset>${clean.mode==='guide'?`<label class="paper-guide-age">陪读提示年龄 <select id="paper-guide-age">${Logic.ages.map(age=>`<option value="${age}" ${age===clean.age?'selected':''}>${age} 岁</option>`).join('')}</select></label>`:''}${clean.mode==='poem'||clean.mode==='anthology'?`<label class="paper-pinyin"><input type="checkbox" id="paper-pinyin" ${clean.pinyin?'checked':''}> 阅读卡显示拼音</label>`:''}${clean.mode==='anthology'?`<label class="paper-pinyin paper-notes-toggle"><input type="checkbox" id="paper-anthology-notes" ${includeNotes?'checked':''}> 附赏析解读（供家长共读，不计分）</label>`:''}<div class="paper-buttons"><button class="btn primary" data-action="paper-print" ${clean.ids.length?'':'disabled'}>打印 / 另存 PDF</button><button class="btn secondary" data-action="paper-save" ${clean.ids.length?'':'disabled'}>保存离线卡片</button></div><p class="paper-help">建议 A4 纵向、默认缩放。亲子卡和分龄陪读卡每页两张，诗文卡和藏书阁共读卡每页一首，词语卡每页四张。部分内置浏览器不提供打印窗口，可先保存离线 HTML，再用浏览器打开和打印。文件不含学习足迹。</p></section>${clean.ids.length?`<div class="paper-preview" aria-label="纸卡预览">${pages(clean,{poems,nursery,guides,lexicon,anthology:safeAnthology,includeNotes,noteForItem})}</div>`:'<p class="paper-empty" role="status">先选至少一张卡片，再预览、保存或打印。</p>'}`;
  }
- function exportDocument(config,{poems,nursery,guides,lexicon,anthology=[],css}){
+ function exportDocument(config,{poems,nursery,guides,lexicon,anthology=[],includeNotes=false,noteForItem=null,css}){
   const safeCSS=String(css).replace(/<\/style/gi,'<\\/style');
-  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:"><title>诗屿 · 纸上陪伴卡</title><style>${safeCSS}</style></head><body class="paper-view paper-export"><div class="paper-controls paper-export-help">诗屿 · 离线诗卡。请用浏览器菜单打印或另存 PDF，建议 A4 纵向。此文件不含学习足迹，可以关闭网络后使用。</div><main class="paper-preview">${pages(config,{poems,nursery,guides,lexicon,anthology})}</main></body></html>`;
+  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:"><title>诗屿 · 纸上陪伴卡</title><style>${safeCSS}</style></head><body class="paper-view paper-export"><div class="paper-controls paper-export-help">诗屿 · 离线诗卡。请用浏览器菜单打印或另存 PDF，建议 A4 纵向。此文件不含学习足迹，可以关闭网络后使用。</div><main class="paper-preview">${pages(config,{poems,nursery,guides,lexicon,anthology,includeNotes,noteForItem})}</main></body></html>`;
  }
  const api={normalize,pages,view,exportDocument};
  if(typeof module==='object')module.exports=api;else root.PoetryPaper=api;

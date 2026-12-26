@@ -31,5 +31,39 @@ function fixture(voices=[local]){
  const broken=fixture();broken.synth.speak=()=>{throw new Error('audio blocked');};await broken.reader.play('一句诗');assert.equal(broken.reader.status.phase,'error');
  const unsupported=S.create();await unsupported.play('诗');assert.equal(unsupported.status.phase,'unavailable');unsupported.stop();assert.equal(unsupported.status.phase,'idle');
  const synchronous=fixture();await synchronous.reader.play('旧句');const old=synchronous.spoken[0];synchronous.synth.cancel=()=>old.onerror();await synchronous.reader.play('新句',{key:'new'});assert.equal(synchronous.reader.status.key,'new');
- console.log('PASS: line speech, truthful start state, local Mandarin preference, replacement/cancel, delayed voices, timer/listener cleanup, late events, unsupported voices and audio errors.');
+
+ // Native Android TTS bridge checks
+ function nativeFixture(available=true){
+  const calls=[],events=[],synthSpoken=[];let listener=null,stopped=0,shouldThrow=false,returnVal=true;
+  const nativeBridge={
+   isAvailable:()=>available,
+   speak(text,opts){calls.push({text,...opts});if(shouldThrow)throw new Error('tts-fail');return returnVal;},
+   stop(){stopped++;},
+   onEvent(fn){listener=fn;},
+  };
+  const synth={getVoices:()=>[local],speak:u=>synthSpoken.push(u),cancel(){}};
+  function Utterance(text){this.text=text;}
+  const reader=S.create({synth,Utterance,nativeBridge,onChange:e=>events.push(e)});
+  return{reader,calls,events,synthSpoken,get stopped(){return stopped;},emit:(ev,id)=>listener?.(ev,id),setFail(v){returnVal=v;},setThrow(v){shouldThrow=v;},setAvailable(v){available=v;}};
+ }
+ const nat=nativeFixture(true);
+ await nat.reader.play('白日依山尽，',{key:'line:0',slow:true});
+ assert.equal(nat.calls.length,1);assert.equal(nat.synthSpoken.length,0,'ready native bridge bypasses web speech');
+ assert.equal(nat.calls[0].rate,0.72);assert.equal(nat.reader.status.phase,'preparing');
+ nat.emit('start',nat.calls[0].id);assert.equal(nat.reader.status.phase,'playing');assert.equal(nat.reader.status.key,'line:0');
+ nat.emit('done','stale-id');assert.equal(nat.reader.status.phase,'playing','stale utteranceId is ignored');
+ nat.emit('done',nat.calls[0].id);assert.equal(nat.reader.status.phase,'idle');assert.equal(nat.reader.status.completedKey,'line:0');
+ await nat.reader.play('黄河入海流。',{key:'line:1',slow:false});
+ assert.equal(nat.calls[1].rate,0.92);
+ const firstId=nat.calls[1].id;
+ await nat.reader.play('欲穷千里目，',{key:'line:2',slow:true});
+ nat.emit('error',firstId);assert.equal(nat.reader.status.phase,'preparing','old native error cannot overwrite new run');
+ nat.emit('error',nat.calls[2].id);assert.equal(nat.reader.status.phase,'error');assert.equal(nat.reader.status.key,'line:2');
+ const beforeStop=nat.stopped;nat.reader.stop();assert(nat.stopped>beforeStop,'stop invokes native stop');assert.equal(nat.reader.status.phase,'idle');
+ nat.setFail(false);await nat.reader.play('失败句',{key:'fail:1'});assert.equal(nat.reader.status.phase,'error');
+ nat.setFail(true);nat.setThrow(true);await nat.reader.play('异常句',{key:'fail:2'});assert.equal(nat.reader.status.phase,'error');
+ nat.setThrow(false);nat.setAvailable(false);await nat.reader.play('回退句',{key:'fb:1'});
+ assert.equal(nat.synthSpoken.length,1,'unavailable native bridge falls back to Web Speech');assert.equal(nat.synthSpoken[0].text,'回退句');
+
+ console.log('PASS: line speech, truthful start state, local Mandarin preference, replacement/cancel, delayed voices, timer/listener cleanup, late events, unsupported voices, audio errors and Android native TTS bridge.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

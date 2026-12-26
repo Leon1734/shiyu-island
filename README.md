@@ -1,6 +1,13 @@
 # 诗屿 · 孩子的第一座诗词小岛
 
-面向 2–12 岁儿童与陪伴家长的独立古诗应用。当前为可本地体验的共读版 v0.25.0，不需要账号、API 密钥或安装前端依赖。2–3 岁主要由家长操作与陪玩，较大孩子可自主探索。
+面向 2–12 岁儿童与陪伴家长的独立古诗应用。当前为可本地体验的共读版 v0.26.0，不需要账号、API 密钥或安装前端依赖。2–3 岁主要由家长操作与陪玩，较大孩子可自主探索。
+
+## v0.26：Android 原生离线朗读、Android 15 安全区适配、纸上共读卡赏析解读与 CI
+
+- **Android 原生离线朗读与安全区适配（`android/`、`public/speech.js`、`public/app.js`）**：`MainActivity.java` 集成原生 `TextToSpeech` 中文语音桥与 `UtteranceProgressListener` 生命周期管理（`onPause` 停止、`onDestroy` 释放），`speech.js` 就绪时优先走原生桥、否则无感回退 Web Speech API，解决部分安卓设备 WebView 无 `speechSynthesis` 的问题；同步接入 `setOnApplyWindowInsetsListener` 适配 Android 15（API 35）edge-to-edge 状态栏/导航栏/刘海区。保持零 `<uses-permission>`、`allowBackup="false"` 与 `usesCleartextTraffic="false"`。
+- **纸上共读卡 2.0 附赏析解读（`public/paper.js`、`public/paper.css`）**：`藏书阁共读卡` 模式新增纯内存开关 `#paper-anthology-notes`（「附赏析解读」），开启后自动附带 `Appreciation.forItem` 的精编「赏析解读」或「阅读导读」（大意梳理、重点词句、赏析、亲子共读一问），支持 A4 打印与离线 HTML 导出，严格保持 `default-src 'none'; style-src 'unsafe-inline'; img-src data:` CSP 与全字段 XSS 转义。
+- **自动化 CI 与安卓安全回归（`.github/workflows/ci.yml`、`tests/android-check.cjs`）**：GitHub Actions 在 `main` 推送与 PR 时自动执行 `node tools/build-offline.cjs` 与 `npm test`；新增 `android-check.cjs` 校对零权限策略、版本号同步、TTS 释放、安全区与外域拦截。
+- **验证与安装包**：离线包更新为 `0.26.0/b2bc3bde56ba0675`（50 项资源，1,409 KB），`npm test` **22 / 22 组**自动检查全部通过；`npm run build:apk` 产出 `releases/shiyu-island-v0.26.0-android.apk`（`552 KB`，`versionCode 2600`，`apksigner verify` 通过）。详见 `docs/安卓APK打包说明.md` 与 `artifacts/验收记录-v0.26.md`。
 
 ## v0.25：启蒙古文扩充至 30 篇、蒙学拍手节奏与全库 658 篇收官校准
 

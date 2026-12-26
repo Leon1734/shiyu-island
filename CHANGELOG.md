@@ -2,6 +2,15 @@
 
 本项目采用语义化版本记录「诗屿（Shiyu Island）」的功能演进。核心 30 首精选诗文（[public/poems.js](public/poems.js)）与学习进度结构（[public/progress-store.js](public/progress-store.js)）自发布以来保持严格兼容与零破坏。
 
+## [0.26.0] - 2026-12-26
+
+### Added
+- **Android 原生离线朗读（TextToSpeech）**：[MainActivity.java](android/src/com/shiyuisland/app/MainActivity.java) 内置系统 `TextToSpeech` 中文语音桥（`isTtsReady`/`speak`/`stopSpeak`）及 `UtteranceProgressListener` 事件回传；[public/speech.js](public/speech.js) 与 [public/app.js](public/app.js) 优先调用原生离线引擎，未就绪或非安卓环境自动无感回退至 Web Speech API，支持语速 `0.72` / `0.92`、停止中断与过期回调隔离。
+- **Android 15（API 35）安全区适配**：`WebView` 绑定 `setOnApplyWindowInsetsListener`，适配 edge-to-edge 状态栏、导航栏与刘海区，避免内容被系统栏遮挡。
+- **纸上共读卡 2.0「附赏析解读」开关**：[public/paper.js](public/paper.js) 与 [public/paper.css](public/paper.css) 新增可选纯内存开关 `#paper-anthology-notes`，支持在预览、打印与离线 HTML 导出中附带精编「赏析解读」或「阅读导读」（含白话大意、重点词句、赏析与亲子共读一问），保持严格 CSP 与全字段 XSS 转义。
+- **GitHub Actions CI 与安卓静态回归测试**：新增 [.github/workflows/ci.yml](.github/workflows/ci.yml)（Node 22 自动执行离线包同步与全量测试）及 [tests/android-check.cjs](tests/android-check.cjs)（回归套件增至 **22 / 22**）。
+- **APK 升级**：重建零权限离线安装包 `releases/shiyu-island-v0.26.0-android.apk`（`versionCode 2600`）。
+
 ## [0.25.0] - 2026-12-14
 
 ### Added

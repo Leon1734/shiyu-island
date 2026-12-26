@@ -8,10 +8,12 @@
 
 - **零敏感权限**：[android/AndroidManifest.xml](../android/AndroidManifest.xml) 不申请 `INTERNET` 及任何敏感系统权限，安装后彻底离线运行。
 - **离线资源路由**：[MainActivity.java](../android/src/com/shiyuisland/app/MainActivity.java) 将 `https://appassets.androidplatform.net/` 本地映射至 APK 内的 `assets/www/`（同步源自 `public/`），拦截并阻断所有外域跳转，确保无外网依赖；并对 `/__shiyu/status` 返回离线就绪状态。
-- **完整导出/导入/打印体验**：
+- **完整导出/导入/打印与离线朗读体验**：
   - 支持文件选择器（导入足迹 JSON、导入画坊草稿）；
   - 通过最小 JS 桥拦截 `blob:` 下载并保存到系统 `Download/ShiyuIsland/`（API 29+ 通过 `MediaStore.Downloads` 写入，低版本写入应用专属下载目录）并弹出提示；
-  - 将 `window.print()` 接入 Android `PrintManager`，支持直接打印或另存 PDF。
+  - 将 `window.print()` 接入 Android `PrintManager`，支持直接打印或另存 PDF；
+  - 内置原生 `TextToSpeech` 中文离线朗读桥（`isTtsReady` / `speak` / `stopSpeak`），配合 `UtteranceProgressListener` 回传播放状态，`onPause` 暂停、`onDestroy` 释放，未就绪时自动回退至 Web Speech API；
+  - 绑定 `setOnApplyWindowInsetsListener` 适配 Android 15（API 35）edge-to-edge 状态栏、导航栏与刘海区安全间距。
 
 ---
 

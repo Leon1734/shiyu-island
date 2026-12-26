@@ -6,6 +6,7 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.AssetManager;
+import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -13,7 +14,11 @@ import android.os.Environment;
 import android.print.PrintAttributes;
 import android.print.PrintManager;
 import android.provider.MediaStore;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
+import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowInsets;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -39,17 +44,39 @@ public class MainActivity extends Activity {
     private static final String BASE_URL = "https://" + APP_HOST + "/";
     private static final int FILE_CHOOSER_REQ = 1001;
 
+    private final Object ttsLock = new Object();
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
+    private TextToSpeech tts;
+    private volatile boolean ttsReady = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
         webView = new WebView(this);
+        webView.setBackgroundColor(0xFFF0F2E9);
         webView.setLayoutParams(new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
+
+        // Apply system bar and display cutout insets for Android 15 edge-to-edge.
+        webView.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+            @Override
+            public WindowInsets onApplyWindowInsets(View v, WindowInsets insets) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    Insets sys = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                    v.setPadding(sys.left, sys.top, sys.right, sys.bottom);
+                    return WindowInsets.CONSUMED;
+                }
+                v.setPadding(
+                        insets.getSystemWindowInsetLeft(),
+                        insets.getSystemWindowInsetTop(),
+                        insets.getSystemWindowInsetRight(),
+                        insets.getSystemWindowInsetBottom());
+                return insets.consumeSystemWindowInsets();
+            }
+        });
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -65,7 +92,78 @@ public class MainActivity extends Activity {
         webView.setWebChromeClient(new FileChooserChromeClient());
 
         setContentView(webView);
+        initTts();
         webView.loadUrl(BASE_URL + "index.html");
+    }
+
+    private void initTts() {
+        tts = new TextToSpeech(this, new TextToSpeech.OnInitListener() {
+            @Override
+            public void onInit(int status) {
+                if (status != TextToSpeech.SUCCESS) {
+                    return;
+                }
+                synchronized (ttsLock) {
+                    if (tts == null) return;
+                    Locale[] candidates = new Locale[]{Locale.SIMPLIFIED_CHINESE, Locale.CHINA, Locale.CHINESE};
+                    for (Locale loc : candidates) {
+                        int res = tts.setLanguage(loc);
+                        if (res != TextToSpeech.LANG_MISSING_DATA && res != TextToSpeech.LANG_NOT_SUPPORTED) {
+                            ttsReady = true;
+                            break;
+                        }
+                    }
+                    if (!ttsReady) return;
+                    tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                        @Override
+                        public void onStart(String utteranceId) {
+                            dispatchTtsEvent("start", utteranceId);
+                        }
+
+                        @Override
+                        public void onDone(String utteranceId) {
+                            dispatchTtsEvent("done", utteranceId);
+                        }
+
+                        @Override
+                        public void onError(String utteranceId) {
+                            dispatchTtsEvent("error", utteranceId);
+                        }
+
+                        @Override
+                        public void onError(String utteranceId, int errorCode) {
+                            dispatchTtsEvent("error", utteranceId);
+                        }
+                    });
+                }
+            }
+        });
+    }
+
+    private void stopTtsInternal() {
+        synchronized (ttsLock) {
+            if (tts != null) {
+                try {
+                    tts.stop();
+                } catch (Exception ignored) {
+                }
+            }
+        }
+    }
+
+    private void dispatchTtsEvent(final String event, final String utteranceId) {
+        final String safeEvent = event == null ? "" : event.replaceAll("[^a-zA-Z0-9_-]", "");
+        final String safeId = utteranceId == null ? "" : utteranceId.replaceAll("[^a-zA-Z0-9_-]", "");
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                if (webView == null) return;
+                webView.evaluateJavascript(
+                        "window.__shiyuAndroidTtsEvent&&window.__shiyuAndroidTtsEvent('"
+                                + safeEvent + "','" + safeId + "');",
+                        null);
+            }
+        });
     }
 
     @Override
@@ -96,6 +194,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onPause() {
+        stopTtsInternal();
         if (webView != null) webView.onPause();
         super.onPause();
     }
@@ -108,6 +207,17 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        synchronized (ttsLock) {
+            if (tts != null) {
+                try {
+                    tts.stop();
+                    tts.shutdown();
+                } catch (Exception ignored) {
+                }
+                tts = null;
+            }
+            ttsReady = false;
+        }
         if (webView != null) {
             webView.destroy();
             webView = null;
@@ -125,7 +235,7 @@ public class MainActivity extends Activity {
 
             String rawPath = uri.getPath();
             if ("/__shiyu/status".equals(rawPath)) {
-                byte[] body = ("{\"ok\":true,\"version\":\"0.25.0\",\"offline\":true,\"shell\":\"android\"}")
+                byte[] body = ("{\"ok\":true,\"version\":\"0.26.0\",\"offline\":true,\"shell\":\"android\"}")
                         .getBytes(StandardCharsets.UTF_8);
                 return new WebResourceResponse("application/json", "utf-8", new ByteArrayInputStream(body));
             }
@@ -204,6 +314,34 @@ public class MainActivity extends Activity {
     }
 
     private final class AndroidBridge {
+        @JavascriptInterface
+        public boolean isTtsReady() {
+            synchronized (ttsLock) {
+                return tts != null && ttsReady;
+            }
+        }
+
+        @JavascriptInterface
+        public boolean speak(final String text, final float rate, final String utteranceId) {
+            if (text == null || text.trim().isEmpty()) return false;
+            final String safeId = utteranceId == null ? "shiyu-tts" : utteranceId.replaceAll("[^a-zA-Z0-9_-]", "");
+            final float clamped = Math.max(0.5f, Math.min(1.5f, rate));
+            synchronized (ttsLock) {
+                if (tts == null || !ttsReady) return false;
+                try {
+                    tts.setSpeechRate(clamped);
+                    return tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, safeId) == TextToSpeech.SUCCESS;
+                } catch (Exception ignored) {
+                    return false;
+                }
+            }
+        }
+
+        @JavascriptInterface
+        public void stopSpeak() {
+            stopTtsInternal();
+        }
+
         @JavascriptInterface
         public void printPage(final String jobTitle) {
             runOnUiThread(new Runnable() {

@@ -1,6 +1,6 @@
 (() => {
  'use strict';
- const RELEASE='0.25.0';
+ const RELEASE='0.26.0';
  const L=window.PoetryLogic, poems=window.POEMS, $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const today=()=>L.localDay();
  let browserStorage;try{browserStorage=localStorage;}catch{browserStorage=null;}
@@ -30,7 +30,8 @@
  const Pronunciation=window.PoetryPronunciation;
  let rhythm={showBreaks:false,mode:'off',turn:0};
  let paperState=Paper.normalize({},poems,Nursery.activities,anthologyItems);
- let paperAnthologyQuery='';
+ let paperAnthologyQuery='',paperAnthologyNotes=false;
+ const paperNoteForItem=item=>Appreciation?.forItem?Appreciation.forItem(item,{poems,world}):null;
  routeContext.activities=Nursery.activities;
  let selectedPlay='goose',playStage=0,playChoice=null;
  const defaultPinyin=()=>state.preferences.pinyin==='on'||(state.preferences.pinyin==='auto'&&['2–3','4–6'].includes(state.age));
@@ -227,7 +228,7 @@
    home:()=>state.age==='2–3'?Nursery.home({storageIssue:store.issue}):home(),
    words:()=>Words.gallery({poems,query:wordQuery,kind:wordKind,age:state.age}),
    word:()=>Words.detail({id:selectedWord,poems,choice:wordChoice,pictureChoice:wordPictureChoice,age:state.age}),
-   paper:()=>Paper.view({config:paperState,poems,nursery:Nursery,guides:Companions,lexicon:Words,anthology:anthologyItems,anthologyQuery:paperAnthologyQuery}),
+   paper:()=>Paper.view({config:paperState,poems,nursery:Nursery,guides:Companions,lexicon:Words,anthology:anthologyItems,anthologyQuery:paperAnthologyQuery,includeNotes:paperAnthologyNotes,noteForItem:paperNoteForItem}),
    nursery:()=>Nursery.home({storageIssue:store.issue}),
    play:()=>Nursery.view({id:selectedPlay,poems,stage:playStage,choice:playChoice}),
    explore:()=>explore(),
@@ -275,7 +276,7 @@
   button.disabled=true;
   try{
    const response=await fetch('./paper.css');if(!response.ok)throw new Error('paper-style');
-   const html=Paper.exportDocument(config,{poems,nursery:Nursery,guides:Companions,lexicon:Words,anthology:anthologyItems,css:await response.text()});
+   const html=Paper.exportDocument(config,{poems,nursery:Nursery,guides:Companions,lexicon:Words,anthology:anthologyItems,includeNotes:paperAnthologyNotes,noteForItem:paperNoteForItem,css:await response.text()});
    const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'})),link=document.createElement('a');
    link.href=url;link.download=config.mode==='family'?'诗屿-亲子陪伴卡.html':config.mode==='guide'?'诗屿-分龄陪读卡.html':config.mode==='words'?'诗屿-词语小卡.html':config.mode==='anthology'?'诗屿-藏书阁共读卡.html':'诗屿-诗文阅读卡.html';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
    toast('离线卡片已保存。用浏览器打开，可从菜单打印或另存 PDF。');
@@ -463,6 +464,7 @@
   if(e.target.id==='paper-guide-age'){paperState=Paper.normalize({...paperState,age:e.target.value},poems,Nursery.activities,anthologyItems);return render();}
   if(e.target.dataset.paperId){const id=e.target.dataset.paperId;if(e.target.checked&&paperState.ids.length>=4){e.target.checked=false;return toast('每次最多选四张，可以先取消一张。');}paperState=Paper.normalize({...paperState,ids:e.target.checked?[...paperState.ids,id]:paperState.ids.filter(item=>item!==id)},poems,Nursery.activities,anthologyItems);return render();}
   if(e.target.id==='paper-pinyin'){paperState={...paperState,pinyin:e.target.checked};return render();}
+  if(e.target.id==='paper-anthology-notes'){paperAnthologyNotes=e.target.checked;return render();}
   if(e.target.id==='level-select'){level=Number(e.target.value);render();}
   if(e.target.dataset.compare!==undefined){const trail=world.images.find(image=>image.id===selectedImage);if(trail.members.some(member=>member.poemId===e.target.value)){comparisons[selectedImage]=[...(comparisons[selectedImage]||trail.pair)];comparisons[selectedImage][Number(e.target.dataset.compare)]=e.target.value;render();}}
   if(e.target.id==='font-size')preferences({fontSize:Number(e.target.value)});
@@ -482,6 +484,14 @@
  window.addEventListener('hashchange',locationChanged);
  if('scrollRestoration'in history)history.scrollRestoration='manual';
  let speechSynth;try{speechSynth=window.speechSynthesis;}catch{}
- speechReader=window.PoetrySpeech.create({synth:speechSynth,Utterance:window.SpeechSynthesisUtterance,onChange:speechChanged});
+ let androidTtsListener=null;
+ window.__shiyuAndroidTtsEvent=(event,id)=>{if(androidTtsListener)androidTtsListener(event,id);};
+ const nativeSpeechBridge=window.ShiyuAndroid&&typeof window.ShiyuAndroid.speak==='function'?{
+  isAvailable:()=>{try{return Boolean(window.ShiyuAndroid.isTtsReady?.());}catch{return false;}},
+  speak:(text,{rate,id})=>Boolean(window.ShiyuAndroid.speak(text,rate,id)),
+  stop:()=>{try{window.ShiyuAndroid.stopSpeak?.();}catch{}},
+  onEvent:fn=>{androidTtsListener=fn;},
+ }:null;
+ speechReader=window.PoetrySpeech.create({synth:speechSynth,Utterance:window.SpeechSynthesisUtterance,nativeBridge:nativeSpeechBridge,onChange:speechChanged});
  applyLocation(true);
 })();

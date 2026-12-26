@@ -24,6 +24,12 @@
 .paper-anthology-sheet{height:auto;min-height:270mm}
 .paper-anthology-sheet .paper-poem-line{white-space:normal;overflow-wrap:anywhere}
 .paper-anthology-long .paper-poem-line{font-size:20px;line-height:1.85}
+.paper-notes-toggle{margin-top:4px}
+.paper-anthology-appreciation{margin-top:4mm;padding:4mm 4.5mm;background:#f5f7ed;border:1px solid #d5dec7;border-radius:8px;break-inside:avoid;page-break-inside:avoid}
+.paper-note-badge{display:inline-block;padding:2px 8px;border-radius:999px;background:#e0eace;color:#3d5431;font-size:11px;font-weight:600;margin-bottom:4px}
+.paper-note-summary,.paper-note-appreciation,.paper-note-prompt{font-size:12px;line-height:1.85;margin:4px 0;color:#3d5133;overflow-wrap:anywhere}
+.paper-note-highlights{margin:5px 0;padding-left:16px;font-size:11.5px;line-height:1.75;color:#4a5f3e}
+.paper-note-highlights li{margin:2px 0;overflow-wrap:anywhere}
 .paper-controls button:focus-visible,.paper-controls input:focus-visible,.paper-controls select:focus-visible{outline:3px solid #8ea976;outline-offset:3px}
-@media(max-width:720px){.paper-mode button{flex:1 0 calc(50% - 9px);min-width:0}.paper-selected-bar{gap:6px}.paper-selected-chip{font-size:12px}.paper-anthology-sheet{min-height:auto}.paper-anthology-sheet .paper-poem-line{font-size:20px}.paper-anthology-long .paper-poem-line{font-size:17px;line-height:1.8}}
-@media print{body.paper-view .paper-anthology-sheet{height:auto;min-height:270mm;break-inside:auto}body.paper-view .paper-anthology-sheet .paper-poem-line{white-space:normal;overflow-wrap:anywhere;font-size:19pt;line-height:1.9}body.paper-view .paper-anthology-long .paper-poem-line{font-size:15pt;line-height:1.7}}
+@media(max-width:720px){.paper-mode button{flex:1 0 calc(50% - 9px);min-width:0}.paper-selected-bar{gap:6px}.paper-selected-chip{font-size:12px}.paper-anthology-sheet{min-height:auto}.paper-anthology-sheet .paper-poem-line{font-size:20px}.paper-anthology-long .paper-poem-line{font-size:17px;line-height:1.8}.paper-anthology-appreciation{padding:10px 12px}}
+@media print{body.paper-view .paper-anthology-sheet{height:auto;min-height:270mm;break-inside:auto}body.paper-view .paper-anthology-sheet .paper-poem-line{white-space:normal;overflow-wrap:anywhere;font-size:19pt;line-height:1.9}body.paper-view .paper-anthology-long .paper-poem-line{font-size:15pt;line-height:1.7}body.paper-view .paper-anthology-appreciation{padding:3.5mm 4mm;border-color:#bfcbaa}body.paper-view .paper-note-summary,body.paper-view .paper-note-appreciation,body.paper-view .paper-note-prompt{font-size:9.5pt;line-height:1.6}body.paper-view .paper-note-highlights{font-size:9pt;line-height:1.55}}

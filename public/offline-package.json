@@ -1,6 +1,6 @@
 {
-  "version": "0.25.0",
-  "fingerprint": "547727ba7ca91d12",
+  "version": "0.26.0",
+  "fingerprint": "b2bc3bde56ba0675",
   "assets": [
     "./",
     "./index.html",
@@ -146,8 +146,8 @@
     },
     {
       "path": "./app.js",
-      "bytes": 93794,
-      "sha256": "37178d8e68c24c3c753be8b0dcb31c230cf0846ff9b548a1dba9f9ee244ee01a"
+      "bytes": 94681,
+      "sha256": "f3c8f12c5894b79ab9a97873b98571180026ba000e001acb04489c4953345f1e"
     },
     {
       "path": "./favicon.svg",
@@ -191,18 +191,18 @@
     },
     {
       "path": "./paper.js",
-      "bytes": 14236,
-      "sha256": "625f99f91037d82e0fe4caa7f2b0c51ee6585b3817e20cf8d55bb85f7bda8dc9"
+      "bytes": 15831,
+      "sha256": "52ff37d1b2fd8da09a439d2aedbad1aac72f220b0fe792d630b37a55848df663"
     },
     {
       "path": "./paper.css",
-      "bytes": 11428,
-      "sha256": "c28240e71fa14c5ca2b00760a5091cd227fd912f1e11ceff8378924b1289ab71"
+      "bytes": 12451,
+      "sha256": "34ecf97432090fd41338dd1cc0cfc1f5ab0bddea68375f97d999abb8116a9298"
     },
     {
       "path": "./speech.js",
-      "bytes": 2400,
-      "sha256": "17841944ea143ab71a19d2377979ae5efa6fedcf8b968324b02d70191642746d"
+      "bytes": 3658,
+      "sha256": "344fd05e27720edff813cb487ce012f1a07a4ee07a5aed158c4bf4ef96e5735b"
     },
     {
       "path": "./speech.css",
