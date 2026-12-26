@@ -369,6 +369,7 @@
     showPinyin = false,
     showBreaks = false,
     slowSpeech = true,
+    speechRateId = null,
     age,
     speechPhase = 'idle',
     speechKey = null,
@@ -389,6 +390,13 @@
     const collectionLabel = itemCollection(item);
     const dynastyLabel = itemDynasty(item);
     const effectiveBreaks = !isSongCi && !isGuwen && Boolean(showBreaks);
+    const rateOptions = [
+      { id: 'gentle', label: '轻柔 0.68×' },
+      { id: 'slow', label: '舒缓 0.80×' },
+      { id: 'normal', label: '常速 0.95×' },
+      { id: 'brisk', label: '轻快 1.08×' },
+    ];
+    const activeRateId = rateOptions.some(r => r.id === speechRateId) ? speechRateId : (slowSpeech ? 'slow' : 'normal');
     const speechActive = ['preparing', 'playing'].includes(speechPhase);
     const keyStr = typeof speechKey === 'string' ? speechKey : '';
     const isLineKey = keyStr.startsWith('line:') || keyStr.startsWith('anthology-line:');
@@ -503,7 +511,7 @@
 
         <div class="anthology-listen-tools">
           <button type="button" class="btn primary" data-action="anthology-speak" aria-pressed="${poemOn}">${poemOn ? (speechPhase === 'preparing' ? '准备朗读，点击停止' : '停止朗读') : (isSongCi ? '朗读全词' : (isProse ? '朗读全文' : '朗读全诗'))}</button>
-          <label class="anthology-slow-label" for="anthology-slow"><input id="anthology-slow" type="checkbox"${slowSpeech ? ' checked' : ''}> 慢一点读</label>
+          <label class="anthology-rate-label" for="anthology-rate">语速 <select id="anthology-rate" aria-label="选择朗读语速">${rateOptions.map(r => `<option value="${r.id}"${r.id === activeRateId ? ' selected' : ''}>${r.label}</option>`).join('')}</select></label>
         </div>
         <p class="speech-status" role="status" aria-live="polite" data-phase="${esc(speechPhase)}">${esc(speechStatusText)}</p>
 

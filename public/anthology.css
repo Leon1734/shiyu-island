@@ -69,8 +69,9 @@
 .anthology-line.speech-pending{color:#7a8d64}
 .anthology-listen-tools{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
 .anthology-listen-tools .btn{min-height:44px;padding:10px 20px}
-.anthology-slow-label,.anthology-export-notes{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 10px;font-size:12px;color:#627553;cursor:pointer}
+.anthology-slow-label,.anthology-export-notes,.anthology-rate-label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 10px;font-size:12px;color:#627553;cursor:pointer}
 .anthology-slow-label input,.anthology-export-notes input{width:16px;height:16px;accent-color:#718856}
+.anthology-rate-label select{min-height:38px;padding:5px 10px;border:1px solid #d9e1cc;border-radius:8px;background:#fffef8;color:#475d3b;font-size:12px}
 .anthology-bottom-actions,.anthology-nav{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
 .anthology-bottom-actions .btn,.anthology-nav .btn{min-height:44px}
 .anthology-source{border-top:1px dashed #dde4d1;padding-top:12px;font-size:12px;color:#6e7e5f}

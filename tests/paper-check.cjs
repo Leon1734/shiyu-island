@@ -39,9 +39,9 @@ vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../public/classics-data.
 const anthologyItems=JSON.parse(JSON.stringify(ac.window.POETRY_ANTHOLOGY));
 const classicsItems=JSON.parse(JSON.stringify(ac.window.POETRY_CLASSICS));
 assert.equal(anthologyItems.length,628);
-assert.equal(classicsItems.length,30);
+assert.equal(classicsItems.length,40);
 const items=[...anthologyItems,...classicsItems],anthologyBefore=JSON.stringify(items);
-assert.equal(items.length,658);
+assert.equal(items.length,668);
 const byId=id=>items.find(x=>x.id===id);
 const ashared={...shared,anthology:items};
 const tangItem=byId('t001'),songItem=items.find(x=>x.id.startsWith('s')&&x.lines.length<=8);
@@ -95,7 +95,7 @@ const aview=P.view({config:{mode:'anthology',ids:['t001','s002'],pinyin:false},.
 assert.equal((aview.match(/data-paper-mode="/g)||[]).length,5);
 for(const m of ['family','poem','guide','words','anthology'])assert(aview.includes(`data-paper-mode="${m}"`));
 assert(aview.includes('data-paper-mode="anthology" aria-pressed="true"')&&aview.includes('data-paper-mode="family" aria-pressed="false"'));
-assert(aview.includes('id="paper-anthology-search"')&&aview.includes('type="search"')&&aview.includes('maxlength="60"')&&aview.includes('共 658 篇'));
+assert(aview.includes('id="paper-anthology-search"')&&aview.includes('type="search"')&&aview.includes('maxlength="60"')&&aview.includes('共 668 篇'));
 assert(aview.includes('class="paper-selected-bar"')&&aview.includes('data-paper-remove="t001"')&&aview.includes('data-paper-remove="s002"'));
 assert.equal((aview.match(/data-paper-remove=/g)||[]).length,2);
 assert(aview.includes('已选 2 / 4 张')&&aview.includes('id="paper-pinyin"'));

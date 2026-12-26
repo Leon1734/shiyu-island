@@ -212,6 +212,41 @@
       { scope: 'line', line: 0, index: 1, char: '行', reading: 'háng', avoid: 'xíng', word: '太行', kind: 'polyphone', reason: '“太行”是山名，专名固定读 háng，不读行走的 xíng。' },
       { scope: 'line', line: 21, index: 4, char: '荷', reading: 'hè', avoid: 'hé', word: '荷担', kind: 'polyphone', reason: '这里指用肩挑着担子，读第四声 hè（像“负荷”），不读荷花的 hé。' },
     ],
+    c031: [
+      { scope: 'line', line: 18, index: 0, char: '参', reading: 'shēn', avoid: 'cān', word: '参商二星', kind: 'polyphone', reason: '指星宿名“参星”，读 shēn，不读参加的 cān。' },
+      { scope: 'line', line: 20, index: 3, char: '宿', reading: 'xiù', avoid: 'sù', word: '牛女两宿', kind: 'polyphone', reason: '指星宿（天上的星座），读 xiù，不读住宿的 sù。' },
+    ],
+    c033: [
+      { scope: 'line', line: 2, index: 2, char: '澹', reading: 'dàn', avoid: 'zhān', word: '水何澹澹', kind: 'misread', reason: '“澹澹”形容水波荡漾，读 dàn dàn，容易误读成其他形近字。' },
+      { scope: 'line', line: 3, index: 3, char: '峙', reading: 'zhì', avoid: 'shì', word: '山岛竦峙', kind: 'misread', reason: '“竦峙”形容山岛高耸挺立，读 sǒng zhì，不读 shì。' },
+    ],
+    c034: [
+      { scope: 'line', line: 4, index: 1, char: '骥', reading: 'jì', avoid: 'yì', word: '老骥伏枥', kind: 'misread', reason: '“骥”指千里马，读 jì。' },
+      { scope: 'line', line: 4, index: 3, char: '枥', reading: 'lì', avoid: 'mù', word: '老骥伏枥', kind: 'misread', reason: '“枥”指马槽，读 lì。' },
+    ],
+    c035: [
+      { scope: 'line', line: 11, index: 3, char: '强', reading: 'jiāng', avoid: 'qiáng', word: '项为之强', kind: 'polyphone', reason: '这里通“僵”，指脖子发僵，读 jiāng，不读强大的 qiáng。' },
+      { scope: 'line', line: 35, index: 3, char: '虾', reading: 'há', avoid: 'xiā', word: '癞虾蟆', kind: 'polyphone', reason: '“虾蟆”同“蛤蟆”，读 há ma，不读鱼虾的 xiā。' },
+    ],
+    c037: [
+      { scope: 'line', line: 26, index: 2, char: '瞑', reading: 'míng', avoid: 'mín', word: '目似瞑', kind: 'misread', reason: '“瞑”指闭上眼睛，读 míng。' },
+      { scope: 'line', line: 41, index: 2, char: '黠', reading: 'xiá', avoid: 'jié', word: '狼亦黠矣', kind: 'misread', reason: '“黠”指狡猾，读 xiá，不读 jié。' },
+    ],
+    c038: [
+      { scope: 'line', line: 17, index: 1, char: '扳', reading: 'pān', avoid: 'bān', word: '日扳仲永', kind: 'polyphone', reason: '这里通“攀”，指牵着、领着，文言读 pān，不读 bān。' },
+      { scope: 'line', line: 25, index: 2, char: '称', reading: 'chèn', avoid: 'chēng', word: '不能称前时之闻', kind: 'polyphone', reason: '意思是“相称、符合”，读第四声 chèn，不读称赞的 chēng。' },
+    ],
+    c039: [
+      { scope: 'line', line: 2, index: 2, char: '阙', reading: 'quē', avoid: 'què', word: '略无阙处', kind: 'polyphone', reason: '这里通“缺”，指空缺中断，读 quē，不读宫阙的 què。' },
+      { scope: 'line', line: 3, index: 0, char: '重', reading: 'chóng', avoid: 'zhòng', word: '重岩叠嶂', kind: 'polyphone', reason: '指层层叠叠的山岩，读 chóng，不读重量的 zhòng。' },
+      { scope: 'line', line: 26, index: 0, char: '属', reading: 'zhǔ', avoid: 'shǔ', word: '属引凄异', kind: 'polyphone', reason: '这里是“连续、接连”的意思，读 zhǔ，不读属于的 shǔ。' },
+    ],
+    c040: [
+      { scope: 'line', line: 5, index: 0, char: '祇', reading: 'zhǐ', avoid: 'qí', word: '祇辱于奴隶人之手', kind: 'polyphone', reason: '这里同“只”，表示“仅仅、只是”，读 zhǐ，不读神祇的 qí。' },
+      { scope: 'line', line: 9, index: 6, char: '石', reading: 'dàn', avoid: 'shí', word: '一食或尽粟一石', kind: 'polyphone', reason: '指古代容量单位（十斗），读 dàn，不读石头的 shí。' },
+      { scope: 'line', line: 10, index: 0, char: '食', reading: 'sì', avoid: 'shí', word: '食马者', kind: 'polyphone', reason: '这里通“饲”，意思是“喂养”，读 sì，不读食物的 shí。' },
+      { scope: 'line', line: 16, index: 4, char: '见', reading: 'xiàn', avoid: 'jiàn', word: '才美不外见', kind: 'polyphone', reason: '这里通“现”，意思是“表现、显露”，读 xiàn，不读看见的 jiàn。' },
+    ],
   };
 
   const esc = value => String(value).replace(/[&<>"']/g, c => ({

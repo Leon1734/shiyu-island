@@ -1,5 +1,18 @@
 (function(root){
  'use strict';
+ const rates=[
+  {id:'gentle',label:'轻柔慢读（0.68×）',shortLabel:'轻柔 0.68×',rate:0.68,note:'适合 2–5 岁逐字跟听'},
+  {id:'slow',label:'舒缓陪读（0.80×）',shortLabel:'舒缓 0.80×',rate:0.80,note:'推荐：贴合手机中文语音节奏'},
+  {id:'normal',label:'自然常速（0.95×）',shortLabel:'常速 0.95×',rate:0.95,note:'适合自主听读全篇'},
+  {id:'brisk',label:'轻快流利（1.08×）',shortLabel:'轻快 1.08×',rate:1.08,note:'适合熟读回听'},
+ ];
+ const isRateId=id=>typeof id==='string'&&rates.some(item=>item.id===id);
+ function resolveRate({rate,rateId,slow}={}){
+  if(typeof rate==='number'&&Number.isFinite(rate))return Math.max(0.5,Math.min(1.5,rate));
+  const preset=typeof rateId==='string'?rates.find(item=>item.id===rateId):null;
+  if(preset)return preset.rate;
+  return slow===false?0.92:0.72;
+ }
  function selectVoice(voices){
   const chinese=voices.filter(v=>/^zh(?:[-_]|$)/i.test(v.lang||'')),mandarin=v=>/^zh[-_](CN|Hans)/i.test(v.lang||'');
   return chinese.find(v=>mandarin(v)&&v.localService)||chinese.find(mandarin)||chinese.find(v=>v.localService)||chinese[0]||null;
@@ -24,8 +37,9 @@
    try{synth?.cancel?.();}catch{}
    emit('idle');
   }
-  async function play(text,{key='poem',slow=true}={}){
+  async function play(text,{key='poem',slow=true,rate,rateId}={}){
    stop();const token=run;
+   const speechRate=resolveRate({rate,rateId,slow});
    const useNative=Boolean(nativeBridge&&typeof nativeBridge.speak==='function'&&(!nativeBridge.isAvailable||nativeBridge.isAvailable()));
    if(useNative){
     if(typeof text!=='string'||!text.trim())return;
@@ -34,7 +48,7 @@
     activeNativeId=id;
     activeNativeKey=key;
     try{
-     const ok=nativeBridge.speak(text,{rate:slow?0.72:0.92,id});
+     const ok=nativeBridge.speak(text,{rate:speechRate,id});
      if(ok===false&&token===run){activeNativeId=null;activeNativeKey=null;run++;emit('error',key,'playback');}
     }catch{
      if(token===run){activeNativeId=null;activeNativeKey=null;run++;emit('error',key,'playback');}
@@ -62,7 +76,7 @@
     const voice=selectVoice(Array.from(synth.getVoices()||[]));
     if(!voice){emit('unavailable',key,'no-chinese');return;}
     const utterance=new Utterance(text);
-    utterance.voice=voice;utterance.lang='zh-CN';utterance.rate=slow?0.72:0.92;
+    utterance.voice=voice;utterance.lang='zh-CN';utterance.rate=speechRate;
     utterance.onstart=()=>{if(token===run)emit('playing',key);};
     utterance.onend=()=>{if(token===run){run++;emit('idle',null,null,key);}};
     utterance.onerror=()=>{if(token===run){run++;emit('error',key,'playback');}};
@@ -71,6 +85,6 @@
   }
   return{play,stop,get status(){return{...status};}};
  }
- const api={create,selectVoice};
+ const api={create,selectVoice,rates,isRateId,resolveRate};
  if(typeof module==='object')module.exports=api;else root.PoetrySpeech=api;
 })(typeof window==='object'?window:globalThis);

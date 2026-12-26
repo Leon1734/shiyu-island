@@ -50,7 +50,7 @@
       { id: 'rec-long', volumeLabel: '卷三', title: '古风乐府卷', intro: '唐代长篇歌行与乐府古风，气象开阔，富有故事感。', items: [] },
       { id: 'rec-song-mid', volumeLabel: '卷四', title: '宋词小令卷', intro: '宋词小令与中调名篇，长短句自然流转，清丽动人。', items: [] },
       { id: 'rec-song-long', volumeLabel: '卷五', title: '宋词长调卷', intro: '宋词慢词长调，铺陈细腻，情致深远。', items: [] },
-      { id: 'rec-mengxue', volumeLabel: '卷六', title: '蒙学启蒙卷', intro: '《三字经》《千字文》《弟子规》《声律启蒙》等蒙学经典，节奏明快，适合拍手诵读。', items: [] },
+      { id: 'rec-mengxue', volumeLabel: '卷六', title: '蒙学启蒙卷', intro: '《三字经》《千字文》《弟子规》《声律启蒙》《幼学琼林》等蒙学经典，节奏明快，适合拍手诵读。', items: [] },
       { id: 'rec-guwen', volumeLabel: '卷七', title: '古文短章卷', intro: '《论语》《陋室铭》《爱莲说》《记承天寺夜游》等入门小品古文，短小隽永。', items: [] },
     ];
     for (const item of pool) {
@@ -81,7 +81,7 @@
       { id: 'dyn-yf', volumeLabel: '唐 · 乐府古诗', title: '乐府与古诗卷', intro: '融乐府民歌与古诗体裁，质朴真挚，节奏鲜明。', items: [] },
       { id: 'dyn-sc', volumeLabel: '宋 · 宋词三百首', title: '宋词三百首卷', intro: '依词牌长短句成篇，感受宋代词人的四季与心境。', items: [] },
       { id: 'dyn-mx', volumeLabel: '启蒙 · 蒙学经典', title: '蒙学启蒙卷', intro: '三字四言与对仗韵语，适合亲子拍手齐诵，亲近传统文化。', items: [] },
-      { id: 'dyn-gw', volumeLabel: '古文 · 入门短章', title: '古文短章卷', intro: '先秦至宋代经典短篇散文与寓言，读懂故事与志趣。', items: [] },
+      { id: 'dyn-gw', volumeLabel: '古文 · 入门短章', title: '古文短章卷', intro: '先秦至明清经典短篇散文、寓言与游记，读懂故事与志趣。', items: [] },
     ];
     const formMap = { '五言绝句': 0, '七言绝句': 1, '五言律诗': 2, '七言律诗': 3, '五言古诗': 4, '七言古诗': 5, '乐府': 6, '古诗': 6 };
     for (const item of pool) {

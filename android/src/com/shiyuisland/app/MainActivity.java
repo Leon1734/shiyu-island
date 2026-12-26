@@ -5,6 +5,7 @@ import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.res.AssetManager;
 import android.graphics.Insets;
 import android.net.Uri;
@@ -43,8 +44,13 @@ public class MainActivity extends Activity {
     private static final String APP_HOST = "appassets.androidplatform.net";
     private static final String BASE_URL = "https://" + APP_HOST + "/";
     private static final int FILE_CHOOSER_REQ = 1001;
+    private static final String PREFS_NAME = "shiyu_shell_prefs";
+    private static final String KEY_SAFE_AREA = "safe_area_enabled";
+    private static final String KEY_TTS_RATE = "tts_rate_id";
 
     private final Object ttsLock = new Object();
+    private SharedPreferences shellPrefs;
+    private volatile boolean safeAreaEnabled = true;
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
     private TextToSpeech tts;
@@ -54,16 +60,23 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        shellPrefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+        safeAreaEnabled = shellPrefs.getBoolean(KEY_SAFE_AREA, true);
+
         webView = new WebView(this);
         webView.setBackgroundColor(0xFFF0F2E9);
         webView.setLayoutParams(new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
 
-        // Apply system bar and display cutout insets for Android 15 edge-to-edge.
+        // Apply system bar and display cutout insets for Android 15 edge-to-edge when enabled.
         webView.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
             @Override
             public WindowInsets onApplyWindowInsets(View v, WindowInsets insets) {
+                if (!safeAreaEnabled) {
+                    v.setPadding(0, 0, 0, 0);
+                    return Build.VERSION.SDK_INT >= Build.VERSION_CODES.R ? WindowInsets.CONSUMED : insets;
+                }
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                     Insets sys = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
                     v.setPadding(sys.left, sys.top, sys.right, sys.bottom);
@@ -235,7 +248,7 @@ public class MainActivity extends Activity {
 
             String rawPath = uri.getPath();
             if ("/__shiyu/status".equals(rawPath)) {
-                byte[] body = ("{\"ok\":true,\"version\":\"0.26.0\",\"offline\":true,\"shell\":\"android\"}")
+                byte[] body = ("{\"ok\":true,\"version\":\"0.27.0\",\"offline\":true,\"shell\":\"android\",\"safeArea\":" + safeAreaEnabled + "}")
                         .getBytes(StandardCharsets.UTF_8);
                 return new WebResourceResponse("application/json", "utf-8", new ByteArrayInputStream(body));
             }
@@ -314,6 +327,47 @@ public class MainActivity extends Activity {
     }
 
     private final class AndroidBridge {
+        @JavascriptInterface
+        public boolean isSafeAreaEnabled() {
+            return safeAreaEnabled;
+        }
+
+        @JavascriptInterface
+        public void setSafeAreaEnabled(final boolean enabled) {
+            safeAreaEnabled = enabled;
+            if (shellPrefs != null) {
+                shellPrefs.edit().putBoolean(KEY_SAFE_AREA, enabled).apply();
+            }
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    if (webView == null) return;
+                    if (!enabled) {
+                        webView.setPadding(0, 0, 0, 0);
+                    }
+                    webView.requestApplyInsets();
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public String getSpeechRateId() {
+            if (shellPrefs == null) return "";
+            String saved = shellPrefs.getString(KEY_TTS_RATE, "");
+            if ("gentle".equals(saved) || "slow".equals(saved) || "normal".equals(saved) || "brisk".equals(saved)) {
+                return saved;
+            }
+            return "";
+        }
+
+        @JavascriptInterface
+        public void setSpeechRateId(final String rateId) {
+            if (shellPrefs == null) return;
+            if ("gentle".equals(rateId) || "slow".equals(rateId) || "normal".equals(rateId) || "brisk".equals(rateId)) {
+                shellPrefs.edit().putString(KEY_TTS_RATE, rateId).apply();
+            }
+        }
+
         @JavascriptInterface
         public boolean isTtsReady() {
             synchronized (ttsLock) {

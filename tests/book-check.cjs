@@ -47,12 +47,12 @@ const classicsItems = JSON.parse(JSON.stringify(dataCtx.window.POETRY_CLASSICS))
 const items = [...anthologyItems, ...classicsItems];
 const beforeSnapshot = JSON.stringify({ poems, world, items });
 
-// 2. Book.groups (4) × Book.collections (4) 共 16 种组合分卷校验（v0.25.0 接入启蒙古文 30 篇，总计 658 篇）
+// 2. Book.groups (4) × Book.collections (4) 共 16 种组合分卷校验（v0.27.0 接入启蒙古文 40 篇，总计 668 篇）
 assert.deepEqual(Book.groups.map(g => g.id), ['recommend', 'season', 'dynasty', 'poet']);
 assert.deepEqual(Book.collections.map(c => c.id), ['all', 'tang', 'song', 'classic']);
 assert.equal(Book.PAGE_SIZE, 30);
 
-const expectedSizes = { all: 658, tang: 348, song: 280, classic: 30 };
+const expectedSizes = { all: 668, tang: 348, song: 280, classic: 40 };
 for (const col of Book.collections) {
   const pool = Book.poolByCollection(items, col.id);
   assert.equal(pool.length, expectedSizes[col.id], `poolByCollection(${col.id}) must have ${expectedSizes[col.id]} items`);
@@ -90,10 +90,10 @@ assert.equal(
 // 2b. 岁时节令分卷实测篇数（含启蒙古文）、当季识别、seasonSummary，以及 recommend/dynasty/poet 启蒙古文卷校验
 const seasonIds = ['sea-spring', 'sea-summer', 'sea-autumn', 'sea-winter', 'sea-evergreen'];
 const expectedSeason = {
-  all: [127, 19, 130, 64, 318],
+  all: [127, 21, 132, 65, 323],
   tang: [43, 9, 67, 37, 192],
   song: [81, 8, 62, 23, 106],
-  classic: [3, 2, 1, 4, 20],
+  classic: [3, 4, 3, 5, 25],
 };
 for (const col of Book.collections) {
   const seaCh = Book.chapters(items, { group: 'season', collection: col.id });
@@ -133,13 +133,13 @@ for (const [month, expectedId] of seasonCalendar) {
 }
 assert.deepEqual(
   [0, 3, 6, 9].map(m => Book.seasonSummary(items, new Date(2026, m, 10)).count),
-  [64, 127, 19, 130],
-  'seasonSummary counts: 冬 64 / 春 127 / 夏 19 / 秋 130'
+  [65, 127, 21, 132],
+  'seasonSummary counts: 冬 65 / 春 127 / 夏 21 / 秋 132'
 );
 assert.equal(Book.seasonSummary([], new Date(2026, 3, 1)), null, 'empty anthology yields null summary');
 assert.equal(Book.seasonSummary(null, new Date(2026, 3, 1)), null, 'null anthology yields null summary');
 
-// v0.23.0 recommend / dynasty / poet 启蒙古文分卷与顺序校验
+// v0.27.0 recommend / dynasty / poet 启蒙古文分卷与顺序校验
 const recAllCheck = Book.chapters(items, { group: 'recommend', collection: 'all' });
 assert.deepEqual(
   recAllCheck.map(c => c.id),
@@ -147,19 +147,19 @@ assert.deepEqual(
 );
 assert.deepEqual(
   recAllCheck.find(c => c.id === 'rec-mengxue').items.map(x => x.id),
-  Array.from({ length: 16 }, (_, i) => `c${String(i + 1).padStart(3, '0')}`),
-  'rec-mengxue must strictly preserve c001-c016 order'
+  [...Array.from({ length: 16 }, (_, i) => `c${String(i + 1).padStart(3, '0')}`), 'c031', 'c032'],
+  'rec-mengxue must strictly preserve c001-c016 + c031-c032 order'
 );
 assert.deepEqual(
   recAllCheck.find(c => c.id === 'rec-guwen').items.map(x => x.id),
-  Array.from({ length: 14 }, (_, i) => `c${String(i + 17).padStart(3, '0')}`),
-  'rec-guwen must strictly preserve c017-c030 order'
+  [...Array.from({ length: 14 }, (_, i) => `c${String(i + 17).padStart(3, '0')}`), ...Array.from({ length: 8 }, (_, i) => `c${String(i + 33).padStart(3, '0')}`)],
+  'rec-guwen must strictly preserve c017-c030 + c033-c040 order'
 );
 const dynAllCheck = Book.chapters(items, { group: 'dynasty', collection: 'all' });
-assert.equal(dynAllCheck.find(c => c.id === 'dyn-mx').items.length, 16);
-assert.equal(dynAllCheck.find(c => c.id === 'dyn-gw').items.length, 14);
+assert.equal(dynAllCheck.find(c => c.id === 'dyn-mx').items.length, 18);
+assert.equal(dynAllCheck.find(c => c.id === 'dyn-gw').items.length, 22);
 const poetAllCheck = Book.chapters(items, { group: 'poet', collection: 'all' });
-assert.equal(poetAllCheck.find(c => c.id === 'poet-classic-more').items.length, 29);
+assert.equal(poetAllCheck.find(c => c.id === 'poet-classic-more').items.length, 39);
 
 // 2c. v0.22.0: 冻结数据下分卷/视图零写入（严格模式下任何改动都会抛错）
 const frozenItems = JSON.parse(JSON.stringify(items));
@@ -828,4 +828,4 @@ assert(
 
 assert.equal(JSON.stringify({ poems, world, items }), beforeSnapshot, 'book checks must never mutate source data');
 
-console.log('PASS: 16 book group×collection partitions (incl. classic 30, season 127/19/130/64/318 all, 658/348/280/30 exact union), rec-mengxue/rec-guwen/dyn-mx/dyn-gw/poet-classic-more, exportBooklet(includeNotes) & #book-export-notes, sidebar featured book & 6-col mobile/sticky CSS, router round-trip/sanitization, XSS escaping and zero localStorage/footprint writes.');
+console.log('PASS: 16 book group×collection partitions (incl. classic 40, season 127/21/132/65/323 all, 668/348/280/40 exact union), rec-mengxue/rec-guwen/dyn-mx/dyn-gw/poet-classic-more, exportBooklet(includeNotes) & #book-export-notes, sidebar featured book & 6-col mobile/sticky CSS, router round-trip/sanitization, XSS escaping and zero localStorage/footprint writes.');

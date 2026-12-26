@@ -1,3 +1,18 @@
 .single-line-listen{width:38px;height:38px;min-width:38px;display:inline-flex;align-items:center;justify-content:center;align-self:center;margin-left:10px;border:1px solid #d8e1cc;border-radius:50%;background:#f0f4e8;color:#7a9361;letter-spacing:0;padding:0;flex-shrink:0}.single-line-listen svg{width:17px;height:17px}.single-line-listen[aria-pressed=true]{color:#fffef5;background:#718b58;border-color:#718b58}.poem-line.speech-current{background:#edf3e0;border-radius:9px;box-shadow:0 0 0 8px #edf3e0;color:#536e40}.poem-line.speech-pending{color:#84936c}.speech-status{font-size:11px;color:#6b805c;line-height:1.9;text-align:center;max-width:340px;min-height:42px;margin:10px auto;padding:0 17px}.speech-status[data-phase=error],.speech-status[data-phase=unavailable]{color:#897049}.single-line-listen:focus-visible{outline:3px solid #8ea976;outline-offset:4px}
-@media(max-width:720px){.single-line-listen{width:40px;height:40px;min-width:40px;margin-left:7px}.speech-status{font-size:12px;padding:0 19px}.poem-line.speech-current{box-shadow:0 0 0 5px #edf3e0}}
-@media print{.single-line-listen,.speech-status{display:none!important}}
+.speech-rate-label{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#6c7f5c;min-height:38px}
+.speech-rate-label select{min-height:36px;padding:4px 8px;border:1px solid #d8e1cc;border-radius:7px;background:#fffef8;color:#475d3b;font-size:11px}
+.rate-tools{margin:20px 0;padding-top:16px;border-top:1px dashed #dce4cf}
+.rate-tools-label{font-size:12px;color:#5e734e;font-weight:500;margin-bottom:10px}
+.rate-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rate-options button{border:1px solid #dfe7d2;border-radius:8px;background:#f2f6e9;padding:10px 6px;min-height:44px;text-align:center;color:#5d724e}
+.rate-options button.active{background:#dfe8d2;border-color:#8ea976;color:#3d5431;font-weight:600}
+.rate-options strong{display:block;font-size:12px;font-weight:600}
+.rate-options small{display:block;font-size:10px;color:#788a68;margin-top:3px;line-height:1.4}
+.rate-preview-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.rate-preview-row small{font-size:11px;color:#7e8e71}
+.android-shell-setting{margin-top:14px;padding:12px 14px;background:#f4f7ec;border:1px solid #dce4d0;border-radius:9px}
+.android-toggle-row{display:flex;align-items:center;gap:8px;font-size:13px;color:#3f5433;min-height:40px;cursor:pointer}
+.android-toggle-row input{width:17px;height:17px;accent-color:#718856;flex-shrink:0}
+.android-shell-setting small{display:block;font-size:11px;line-height:1.7;color:#6c7e5d;margin-top:2px}
+@media(max-width:720px){.single-line-listen{width:40px;height:40px;min-width:40px;margin-left:7px}.speech-status{font-size:12px;padding:0 19px}.poem-line.speech-current{box-shadow:0 0 0 5px #edf3e0}.rate-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.single-line-listen,.speech-status,.speech-rate-label{display:none!important}}

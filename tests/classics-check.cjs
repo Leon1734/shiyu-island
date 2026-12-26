@@ -41,15 +41,15 @@ const classics = JSON.parse(JSON.stringify(dataCtx.window.POETRY_CLASSICS));
 const allItems = [...anthology, ...classics];
 const beforeSnapshot = JSON.stringify({ poems, anthology, classics });
 
-// 2. 启蒙古文 30 篇结构、顺序、声调拼音与溯源校验
-assert.equal(classics.length, 30, 'POETRY_CLASSICS must contain 30 works (c001-c030)');
+// 2. 启蒙古文 40 篇结构、顺序、声调拼音与溯源校验
+assert.equal(classics.length, 40, 'POETRY_CLASSICS must contain 40 works (c001-c040)');
 assert.equal(provenance.collection, '启蒙古文');
-assert.equal(provenance.exportedCount, 30);
-assert.equal(provenance.mengxueCount, 16);
-assert.equal(provenance.guwenCount, 14);
+assert.equal(provenance.exportedCount, 40);
+assert.equal(provenance.mengxueCount, 18);
+assert.equal(provenance.guwenCount, 22);
 assert.equal(provenance.sourceUnmodified, true, 'classics-provenance.json must record sourceUnmodified: true');
 assert.equal(provenance.sourceSize, 279547904, 'classics-provenance.json sourceSize must be 279547904');
-assert.equal(provenance.records.length, 30);
+assert.equal(provenance.records.length, 40);
 
 const PUNCT = /[，。！？、；：“”‘’（）《》·—…,.!?;:\[\]\s]/;
 const VALID_PINYIN = /^[a-züāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜńňǹ]+$/i;
@@ -57,6 +57,8 @@ const VALID_PINYIN = /^[a-züāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜń�
 let mengxueCount = 0;
 let guwenCount = 0;
 const seenIds = new Set();
+
+const MENGXUE_INDEXES = new Set([...Array.from({ length: 16 }, (_, i) => i), 30, 31]);
 
 classics.forEach((item, idx) => {
   const expectedId = `c${String(idx + 1).padStart(3, '0')}`;
@@ -66,7 +68,7 @@ classics.forEach((item, idx) => {
 
   assert.equal(item.collection, '启蒙古文', `${item.id} collection must be 启蒙古文`);
   assert.equal(item.curatedId, null, `${item.id} curatedId must be null`);
-  if (idx < 16) {
+  if (MENGXUE_INDEXES.has(idx)) {
     assert.equal(item.form, '蒙学', `${item.id} must have form 蒙学`);
     mengxueCount++;
   } else {
@@ -117,20 +119,20 @@ classics.forEach((item, idx) => {
   assert.equal(prov.normalizedAuthor, item.author);
 });
 
-assert.equal(mengxueCount, 16, 'must have exactly 16 蒙学 items');
-assert.equal(guwenCount, 14, 'must have exactly 14 古文 items');
+assert.equal(mengxueCount, 18, 'must have exactly 18 蒙学 items');
+assert.equal(guwenCount, 22, 'must have exactly 22 古文 items');
 
 // 3. Book.chapters 融入检验（rec-mengxue / rec-guwen / dyn-mx / dyn-gw / poet-classic-more / sea-*）
 assert.deepEqual(Book.collections.map(c => c.id), ['all', 'tang', 'song', 'classic']);
-assert.equal(Book.poolByCollection(allItems, 'classic').length, 30);
-assert.equal(Book.poolByCollection(allItems, 'all').length, 658);
+assert.equal(Book.poolByCollection(allItems, 'classic').length, 40);
+assert.equal(Book.poolByCollection(allItems, 'all').length, 668);
 
 const recAll = Book.chapters(allItems, { group: 'recommend', collection: 'all' });
 const recMengxue = recAll.find(c => c.id === 'rec-mengxue');
 const recGuwen = recAll.find(c => c.id === 'rec-guwen');
 assert(recMengxue && recGuwen, 'recommend/all must include rec-mengxue and rec-guwen');
-assert.deepEqual(recMengxue.items.map(x => x.id), classics.slice(0, 16).map(x => x.id), 'rec-mengxue must keep c001-c016 order');
-assert.deepEqual(recGuwen.items.map(x => x.id), classics.slice(16, 30).map(x => x.id), 'rec-guwen must keep c017-c030 order');
+assert.deepEqual(recMengxue.items.map(x => x.id), classics.filter(x => x.form === '蒙学').map(x => x.id), 'rec-mengxue must keep ordered 蒙学 ids');
+assert.deepEqual(recGuwen.items.map(x => x.id), classics.filter(x => x.form === '古文').map(x => x.id), 'rec-guwen must keep ordered 古文 ids');
 
 const recClassic = Book.chapters(allItems, { group: 'recommend', collection: 'classic' });
 assert.deepEqual(recClassic.map(c => c.id), ['rec-mengxue', 'rec-guwen']);
@@ -138,8 +140,8 @@ assert.deepEqual(recClassic.map(c => c.id), ['rec-mengxue', 'rec-guwen']);
 const dynAll = Book.chapters(allItems, { group: 'dynasty', collection: 'all' });
 const dynMx = dynAll.find(c => c.id === 'dyn-mx');
 const dynGw = dynAll.find(c => c.id === 'dyn-gw');
-assert(dynMx && dynMx.items.length === 16 && dynMx.items.every(x => x.form === '蒙学'));
-assert(dynGw && dynGw.items.length === 14 && dynGw.items.every(x => x.form === '古文'));
+assert(dynMx && dynMx.items.length === 18 && dynMx.items.every(x => x.form === '蒙学'));
+assert(dynGw && dynGw.items.length === 22 && dynGw.items.every(x => x.form === '古文'));
 assert.deepEqual(
   Book.chapters(allItems, { group: 'dynasty', collection: 'classic' }).map(c => c.id),
   ['dyn-mx', 'dyn-gw']
@@ -147,7 +149,7 @@ assert.deepEqual(
 
 const poetAll = Book.chapters(allItems, { group: 'poet', collection: 'all' });
 const poetClassicMore = poetAll.find(c => c.id === 'poet-classic-more');
-assert(poetClassicMore && poetClassicMore.items.length === 29, 'poet-classic-more must hold 29 remaining classics items (c020 苏轼 in top 16)');
+assert(poetClassicMore && poetClassicMore.items.length === 39, 'poet-classic-more must hold 39 remaining classics items (c020 苏轼 in top 16)');
 assert(poetClassicMore.items.every(x => x.collection === '启蒙古文'));
 
 for (const col of Book.collections) {
@@ -170,17 +172,17 @@ for (const col of Book.collections) {
 
 const seaClassic = Book.chapters(allItems, { group: 'season', collection: 'classic' });
 assert.deepEqual(seaClassic.map(c => c.id), ['sea-spring', 'sea-summer', 'sea-autumn', 'sea-winter', 'sea-evergreen']);
-assert.deepEqual(seaClassic.map(c => c.items.length), [3, 2, 1, 4, 20]);
+assert.deepEqual(seaClassic.map(c => c.items.length), [3, 4, 3, 5, 25]);
 
 // 4. Anthology.gallery / detail / exportCard 校验（蒙学拍手节奏开关 vs 古文隐藏节奏按钮、朗读全文、CSP、XSS）
 const galleryClassic = Anthology.gallery({ items: allItems, state: { collection: 'classic', page: 1 }, age: '7–9' });
 assert(galleryClassic.includes('data-anthology-col="classic" aria-pressed="true"'));
-assert(galleryClassic.includes('第 1 / 2 页 · 共 30 首'));
+assert(galleryClassic.includes('第 1 / 2 页 · 共 40 首'));
 assert.equal((galleryClassic.match(/class="anthology-card-item"/g) || []).length, 24);
-assert(galleryClassic.includes('唐诗 348 首 · 宋词 280 首 · 启蒙古文 30 篇'));
+assert(galleryClassic.includes('唐诗 348 首 · 宋词 280 首 · 启蒙古文 40 篇'));
 const galleryClassicP2 = Anthology.gallery({ items: allItems, state: { collection: 'classic', page: 2 }, age: '7–9' });
-assert(galleryClassicP2.includes('第 2 / 2 页 · 共 30 首'));
-assert.equal((galleryClassicP2.match(/class="anthology-card-item"/g) || []).length, 6);
+assert(galleryClassicP2.includes('第 2 / 2 页 · 共 40 首'));
+assert.equal((galleryClassicP2.match(/class="anthology-card-item"/g) || []).length, 16);
 
 const c001 = classics[0];
 const c005 = classics[4];
@@ -334,6 +336,8 @@ const routerCases = [
   { page: 'anthology-poem', anthologyId: 'c024' },
   { page: 'anthology-poem', anthologyId: 'c025' },
   { page: 'anthology-poem', anthologyId: 'c030' },
+  { page: 'anthology-poem', anthologyId: 'c031' },
+  { page: 'anthology-poem', anthologyId: 'c040' },
   { page: 'anthology-poem', anthologyId: 'c018', book: { group: 'recommend', collection: 'classic', chapter: 'rec-guwen' } },
 ];
 
@@ -341,7 +345,7 @@ for (const route of routerCases) {
   const hash = Router.encode(route);
   assert.deepEqual(Router.parse(hash, routeContext), route, `router round-trip failed for ${hash}`);
 }
-assert.equal(Router.parse('#/anthology/c031', routeContext).error, true, 'c031 does not exist');
+assert.equal(Router.parse('#/anthology/c041', routeContext).error, true, 'c041 does not exist');
 assert.equal(Router.parse('#/book?group=recommend&ch=dyn-mx', routeContext).book.chapter, '', 'cross-group chapter must be sanitized');
 assert.equal(Router.parse('#/book?group=dynasty&ch=rec-mengxue', routeContext).book.chapter, '', 'cross-group chapter must be sanitized');
 
@@ -366,7 +370,7 @@ const IsoAnth = isolatedCtx.window.PoetryAnthology;
 const IsoPaper = isolatedCtx.window.PoetryPaper;
 const IsoRouter = isolatedCtx.window.PoetryRouter;
 
-assert.equal(IsoClassics.length, 30);
+assert.equal(IsoClassics.length, 40);
 assert.equal(IsoBook.chapters(IsoClassics, { group: 'recommend', collection: 'classic' }).length, 2);
 assert(IsoAnth.gallery({ items: IsoClassics, state: { collection: 'classic' } }).includes('三字经'));
 assert(IsoAnth.detail({ item: IsoClassics[0], items: IsoClassics, showPinyin: true, showBreaks: true, rhythm: Rhythm }).includes('拍手节奏 开'));
@@ -376,4 +380,4 @@ assert.equal(IsoRouter.parse('#/anthology/c001?book=recommend&col=classic&ch=rec
 
 assert.equal(JSON.stringify({ poems, anthology, classics }), beforeSnapshot, 'classics checks must never mutate source data');
 
-console.log('PASS: 30 classics (16 蒙学 + 14 古文), strict per-char pinyin alignment, provenance (sourceSize=279547904, sourceUnmodified=true), 蒙学拍手节奏/古文隐藏节奏, Book/Anthology/Paper/Router integration, strict CSP/XSS, and zero localStorage access.');
+console.log('PASS: 40 classics (18 蒙学 + 22 古文), strict per-char pinyin alignment, provenance (sourceSize=279547904, sourceUnmodified=true), 蒙学拍手节奏/古文隐藏节奏, Book/Anthology/Paper/Router integration, strict CSP/XSS, and zero localStorage access.');

@@ -33,7 +33,7 @@ assert.deepEqual(P.kinds, {
 assert.equal(typeof P.entries, 'object');
 assert.equal(Object.keys(P.entries).length, 18);
 assert.equal(typeof P.anthologyEntries, 'object');
-assert.equal(Object.keys(P.anthologyEntries).length, 32);
+assert.equal(Object.keys(P.anthologyEntries).length, 40);
 for (const fn of ['sourcePinyin', 'list', 'all', 'summary', 'view', 'listAnthology', 'summaryAnthology', 'viewAnthology']) {
   assert.equal(typeof P[fn], 'function', `PoetryPronunciation.${fn} must be a function`);
 }
@@ -217,14 +217,14 @@ assert(renderBody.includes('#pron-panel'), 'render() must preserve #pron-panel o
 assert(!/\b(?:save|mark|remember|preferences)\s*\([^)]*pron/i.test(appSource), 'pronunciation must never call save/mark/remember/preferences');
 assert(!/state\.[a-zA-Z0-9_]*\s*=\s*[^;\n]*\bpron/i.test(appSource), 'pronunciation must never write into persisted state');
 
-// (g) v0.21.0 + v0.24.0 + v0.25.0: Anthology + Classics direct entries (32 works: 14 Tang/Song + 18 Classics, 72 entries, 22 cautions) exact verification
+// (g) v0.27.0: Anthology + Classics direct entries (40 works: 14 Tang/Song + 26 Classics, 91 entries, 22 cautions) exact verification
 assert.equal(anthology.length, 628, 'public/anthology-data.js must have 628 works');
-assert.equal(classics.length, 30, 'public/classics-data.js must have 30 classics');
-assert.equal(readingItems.length, 658, 'combined anthology+classics pool must have 658 works');
+assert.equal(classics.length, 40, 'public/classics-data.js must have 40 classics');
+assert.equal(readingItems.length, 668, 'combined anthology+classics pool must have 668 works');
 const directIds = Object.keys(P.anthologyEntries);
-assert.equal(directIds.length, 32, 'anthologyEntries must cover 32 direct works (14 Tang/Song + 18 Classics)');
+assert.equal(directIds.length, 40, 'anthologyEntries must cover 40 direct works (14 Tang/Song + 26 Classics)');
 assert.equal(directIds.filter(id => !id.startsWith('c')).length, 14, 'anthologyEntries must include 14 Tang/Song works');
-assert.equal(directIds.filter(id => id.startsWith('c')).length, 18, 'anthologyEntries must include 18 Classics works');
+assert.equal(directIds.filter(id => id.startsWith('c')).length, 26, 'anthologyEntries must include 26 Classics works');
 
 let directChecked = 0;
 let directCautions = 0;
@@ -287,8 +287,8 @@ for (const id of directIds) {
     }
   }
 }
-assert.equal(directChecked, 72, '32 direct works (14 Tang/Song + 18 Classics) must contain 72 entries');
-assert.equal(directCautions, 22, '32 direct works must contain 22 caution entries');
+assert.equal(directChecked, 91, '40 direct works (14 Tang/Song + 26 Classics) must contain 91 entries');
+assert.equal(directCautions, 22, '40 direct works must contain 22 caution entries');
 
 // (h) v0.21.0: listAnthology curatedId reuse (t016/t038/t040/t102/t174) & summaryAnthology exact totals
 const expectedReused = [
@@ -341,8 +341,8 @@ assert.deepEqual(P.summaryAnthology(anthology, poems), {
   cautionNotes: 11,
 });
 assert.deepEqual(P.summaryAnthology(readingItems, poems), {
-  poemsWithNotes: 37,
-  totalNotes: 82,
+  poemsWithNotes: 45,
+  totalNotes: 101,
   cautionNotes: 23,
 });
 assert.deepEqual(P.summaryAnthology(null, poems), {
@@ -495,8 +495,8 @@ Object.defineProperty(isolatedCtx.window, 'localStorage', {
 vm.runInNewContext(pronSource, isolatedCtx);
 const IsoP = isolatedCtx.window.PoetryPronunciation;
 const isoSummary = IsoP.summaryAnthology(readingItems, poems);
-assert.equal(isoSummary.poemsWithNotes, 37);
-assert.equal(isoSummary.totalNotes, 82);
+assert.equal(isoSummary.poemsWithNotes, 45);
+assert.equal(isoSummary.totalNotes, 101);
 assert.equal(isoSummary.cautionNotes, 23);
 assert(IsoP.viewAnthology({ item: t001, age: '7–9', curatedPoems: poems }).includes('id="pron-panel"'));
 assert(IsoP.viewAnthology({ item: t016, age: '7–9', curatedPoems: poems }).includes('id="pron-panel"'));
@@ -506,4 +506,4 @@ assert.equal(JSON.stringify(poems), beforePoems, 'PoetryPronunciation must never
 assert.equal(JSON.stringify(anthology), beforeAnthology, 'PoetryPronunciation must never mutate POETRY_ANTHOLOGY data');
 assert.equal(JSON.stringify(classics), beforeClassics, 'PoetryPronunciation must never mutate POETRY_CLASSICS data');
 
-console.log('PASS: 30 poems pronunciation coverage (18 poems, 28 entries, 2 cautions) + 658 anthology+classics pronunciation coverage (37 works: 14 Tang/Song + 18 Classics direct/72 entries + 5 curated reuse/10 entries, 82 total, 23 cautions), exact sourcePinyin/char alignment, empty works, 4 age boundaries + 传统文言诵读习惯, XSS escaping, immutable POEMS/ANTHOLOGY/CLASSICS and step===2 / progress isolation.');
+console.log('PASS: 30 poems pronunciation coverage (18 poems, 28 entries, 2 cautions) + 668 anthology+classics pronunciation coverage (45 works: 14 Tang/Song + 26 Classics direct/91 entries + 5 curated reuse/10 entries, 101 total, 23 cautions), exact sourcePinyin/char alignment, empty works, 4 age boundaries + 传统文言诵读习惯, XSS escaping, immutable POEMS/ANTHOLOGY/CLASSICS and step===2 / progress isolation.');

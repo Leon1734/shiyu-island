@@ -65,5 +65,26 @@ function fixture(voices=[local]){
  nat.setThrow(false);nat.setAvailable(false);await nat.reader.play('回退句',{key:'fb:1'});
  assert.equal(nat.synthSpoken.length,1,'unavailable native bridge falls back to Web Speech');assert.equal(nat.synthSpoken[0].text,'回退句');
 
- console.log('PASS: line speech, truthful start state, local Mandarin preference, replacement/cancel, delayed voices, timer/listener cleanup, late events, unsupported voices, audio errors and Android native TTS bridge.');
+ // v0.27.0: 4-speed rate presets & resolveRate
+ assert.equal(S.rates.length,4,'4 speech rate presets');
+ assert.deepEqual(S.rates.map(r=>r.id),['gentle','slow','normal','brisk']);
+ assert.deepEqual(S.rates.map(r=>r.rate),[0.68,0.80,0.95,1.08]);
+ assert.equal(S.isRateId('gentle'),true);
+ assert.equal(S.isRateId('brisk'),true);
+ assert.equal(S.isRateId('invalid'),false);
+ assert.equal(S.resolveRate({rateId:'gentle'}),0.68);
+ assert.equal(S.resolveRate({rateId:'slow'}),0.80);
+ assert.equal(S.resolveRate({rateId:'normal'}),0.95);
+ assert.equal(S.resolveRate({rateId:'brisk'}),1.08);
+ assert.equal(S.resolveRate({rate:0.2}),0.5,'numeric rate clamps low');
+ assert.equal(S.resolveRate({rate:2.5}),1.5,'numeric rate clamps high');
+ assert.equal(S.resolveRate({slow:true}),0.72,'legacy slow=true compatibility');
+ assert.equal(S.resolveRate({slow:false}),0.92,'legacy slow=false compatibility');
+ const rnat=nativeFixture(true);
+ await rnat.reader.play('春眠不觉晓，',{key:'line:0',rateId:'gentle'});
+ assert.equal(rnat.calls[0].rate,0.68);
+ await rnat.reader.play('处处闻啼鸟。',{key:'line:1',rateId:'brisk'});
+ assert.equal(rnat.calls[1].rate,1.08);
+
+ console.log('PASS: line speech, truthful start state, local Mandarin preference, 4-speed presets, replacement/cancel, delayed voices, timer/listener cleanup, late events, unsupported voices, audio errors and Android native TTS bridge.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

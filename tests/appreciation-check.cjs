@@ -29,10 +29,10 @@ assert.equal(
   '0612f60457d82b999f7c35993af6e418822c6f2b031972a13566ce07118b51dd',
   'public/anthology-data.js SHA-256 must remain unchanged'
 );
-assert.equal(classicsBuffer.length, 41302, 'public/classics-data.js byte length must remain 41302');
+assert.equal(classicsBuffer.length, 59573, 'public/classics-data.js byte length must remain 59573');
 assert.equal(
   crypto.createHash('sha256').update(classicsBuffer).digest('hex'),
-  'cfcecad5bfa87878607ead0a1b28c5cd6d86be748198019b914c3c4cb69e02a6',
+  '6c8d6c58724a14cee36cb5302469bb3a8ab12a5f9f35201a958d407219da0d5d',
   'public/classics-data.js SHA-256 must remain unchanged'
 );
 
@@ -53,10 +53,10 @@ const poemsById = new Map(poems.map(p => [p.id, p]));
 const anthologyById = new Map(anthology.map(x => [x.id, x]));
 const classicsById = new Map(classics.map(x => [x.id, x]));
 
-// 2. classicNotes (30)、anthologyNotes (60)、curatedExtensions (30) 完整性与内容校验
+// 2. classicNotes (40)、anthologyNotes (80)、curatedExtensions (30) 完整性与内容校验
 const classicNoteIds = Object.keys(Appreciation.classicNotes);
-assert.equal(classicNoteIds.length, 30, 'classicNotes must cover all 30 classics');
-for (let i = 1; i <= 30; i++) {
+assert.equal(classicNoteIds.length, 40, 'classicNotes must cover all 40 classics');
+for (let i = 1; i <= 40; i++) {
   const id = `c${String(i).padStart(3, '0')}`;
   assert(classicsById.has(id), `${id} must exist in POETRY_CLASSICS`);
   const note = Appreciation.classicNotes[id];
@@ -72,9 +72,9 @@ for (let i = 1; i <= 30; i++) {
 }
 
 const anthologyNoteIds = Object.keys(Appreciation.anthologyNotes);
-assert.equal(anthologyNoteIds.length, 60, 'anthologyNotes must have 60 Tang/Song notes');
-assert.equal(anthologyNoteIds.filter(id => id.startsWith('t')).length, 30, 'anthologyNotes must cover 30 Tang poems');
-assert.equal(anthologyNoteIds.filter(id => id.startsWith('s')).length, 30, 'anthologyNotes must cover 30 Song Ci');
+assert.equal(anthologyNoteIds.length, 80, 'anthologyNotes must have 80 Tang/Song notes');
+assert.equal(anthologyNoteIds.filter(id => id.startsWith('t')).length, 40, 'anthologyNotes must cover 40 Tang poems');
+assert.equal(anthologyNoteIds.filter(id => id.startsWith('s')).length, 40, 'anthologyNotes must cover 40 Song Ci');
 const v24AddedIds = [
   't004', 't013', 't015', 't018', 't025', 't028', 't029', 't033', 't036', 't044', 't023', 't024',
   's019', 's020', 's021', 's022', 's024', 's027', 's031', 's034', 's035', 's036', 's037', 's039',
@@ -119,10 +119,10 @@ for (const item of readingItems) {
   assert(typeof info.familyPrompt === 'string' && info.familyPrompt.trim().length > 0, `${item.id} forItem familyPrompt empty`);
 }
 assert.deepEqual(tierCounts, {
-  'curated-classic': 30,
-  'curated-anthology': 60,
+  'curated-classic': 40,
+  'curated-anthology': 80,
   'curated-linked': 9,
-  guide: 559,
+  guide: 539,
 });
 
 // 验证 world authorBio 匹配且排除佚名
@@ -140,24 +140,24 @@ assert(guideSample);
 const guideInfo = Appreciation.forItem(guideSample, { poems, world });
 assert.equal(guideInfo.tier, 'guide');
 assert(
-  guideInfo.summary.includes('唐诗宋词名篇 60 首') &&
+  guideInfo.summary.includes('唐诗宋词名篇 80 首') &&
   guideInfo.summary.includes('精读联动 9 首') &&
-  guideInfo.summary.includes('启蒙古文 30 篇') &&
-  guideInfo.summary.includes('共 99 篇') &&
-  guideInfo.summary.includes('其余 559 首'),
-  `guide summary must reflect 60/9/30/99/559 counts, got: ${guideInfo.summary}`
+  guideInfo.summary.includes('启蒙古文 40 篇') &&
+  guideInfo.summary.includes('共 129 篇') &&
+  guideInfo.summary.includes('其余 539 首'),
+  `guide summary must reflect 80/9/40/129/539 counts, got: ${guideInfo.summary}`
 );
 
 const measuredStats = Appreciation.stats(readingItems, poems);
 assert.deepEqual(measuredStats, {
-  total: 658,
-  curatedClassic: 30,
-  curatedAnthology: 60,
+  total: 668,
+  curatedClassic: 40,
+  curatedAnthology: 80,
   curatedLinked: 9,
-  curatedTotal: 99,
-  guide: 559,
-  classicNotesCount: 30,
-  anthologyNotesCount: 60,
+  curatedTotal: 129,
+  guide: 539,
+  classicNotesCount: 40,
+  anthologyNotesCount: 80,
   curatedExtensionsCount: 30,
   poemExtensionsMatched: 30,
 });
@@ -242,10 +242,10 @@ Object.defineProperty(isolatedCtx.window, 'localStorage', {
 });
 vm.runInNewContext(appreciationSource, isolatedCtx);
 const IsoApprec = isolatedCtx.window.PoetryAppreciation;
-assert.equal(IsoApprec.stats(readingItems, poems).total, 658);
+assert.equal(IsoApprec.stats(readingItems, poems).total, 668);
 assert(IsoApprec.viewForItem({ item: classics[0], poems, world, age: '2–3' }).includes('appreciation-card'));
 assert(IsoApprec.viewForPoem({ poem: poems[0], world, age: '7–9' }).includes('appreciation-poem-box'));
 
 assert.equal(JSON.stringify({ poems, world, anthology, classics }), beforeSnapshot, 'appreciation checks must never mutate source data');
 
-console.log('PASS: 30 classicNotes + 60 anthologyNotes (30 Tang + 30 Song) + 30 curatedExtensions, 4 tiers (30/60/9/559 = 658, 99 curatedTotal), guide summary counts, viewForItem/viewForPoem, age 2–3 tip, XSS escaping, app.js wiring, zero localStorage, and immutable POEMS/POETRY_ANTHOLOGY/POETRY_CLASSICS.');
+console.log('PASS: 40 classicNotes + 80 anthologyNotes (40 Tang + 40 Song) + 30 curatedExtensions, 4 tiers (40/80/9/539 = 668, 129 curatedTotal), guide summary counts, viewForItem/viewForPoem, age 2–3 tip, XSS escaping, app.js wiring, zero localStorage, and immutable POEMS/POETRY_ANTHOLOGY/POETRY_CLASSICS.');

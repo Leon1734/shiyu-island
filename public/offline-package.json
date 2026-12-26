@@ -1,6 +1,6 @@
 {
-  "version": "0.26.0",
-  "fingerprint": "b2bc3bde56ba0675",
+  "version": "0.27.0",
+  "fingerprint": "99f9506135cbc084",
   "assets": [
     "./",
     "./index.html",
@@ -146,8 +146,8 @@
     },
     {
       "path": "./app.js",
-      "bytes": 94681,
-      "sha256": "f3c8f12c5894b79ab9a97873b98571180026ba000e001acb04489c4953345f1e"
+      "bytes": 97630,
+      "sha256": "06a08104bca4ba70294abca87b3b9c734d781930e310c368bbbb5fa7f3d5bc87"
     },
     {
       "path": "./favicon.svg",
@@ -201,13 +201,13 @@
     },
     {
       "path": "./speech.js",
-      "bytes": 3658,
-      "sha256": "344fd05e27720edff813cb487ce012f1a07a4ee07a5aed158c4bf4ef96e5735b"
+      "bytes": 4608,
+      "sha256": "f3d8f9ab26f14bca6a5c0495edf92937cacf88954a2d6ba3ed546699e94d5440"
     },
     {
       "path": "./speech.css",
-      "bytes": 1139,
-      "sha256": "51dea28761590146d32d437447d31094f8100ef63074947368f21e3eb5ddeabc"
+      "bytes": 2704,
+      "sha256": "2589fb35eeaf38a2cc79c59781f82456999f4b03ff769991e8d2bd3d13765eef"
     },
     {
       "path": "./companions.js",
@@ -256,8 +256,8 @@
     },
     {
       "path": "./pronunciation.js",
-      "bytes": 31494,
-      "sha256": "af62c15023a361e545619cfdd4c04a5d338dc853e0173d1c175e4098340a27ff"
+      "bytes": 35636,
+      "sha256": "7639692a5648237c5932eacd6132de4cc410c5d677b821909b4f392e6c7e7a1a"
     },
     {
       "path": "./pronunciation.css",
@@ -271,13 +271,13 @@
     },
     {
       "path": "./classics-data.js",
-      "bytes": 41302,
-      "sha256": "cfcecad5bfa87878607ead0a1b28c5cd6d86be748198019b914c3c4cb69e02a6"
+      "bytes": 59573,
+      "sha256": "6c8d6c58724a14cee36cb5302469bb3a8ab12a5f9f35201a958d407219da0d5d"
     },
     {
       "path": "./appreciation.js",
-      "bytes": 127099,
-      "sha256": "a23281a049f8c9af54f1c7bdd1d2ced6732a85d75b8bbf6a8aa17f0e5a0000e1"
+      "bytes": 156108,
+      "sha256": "45f5cad3c69e2852cbf0f95682b6b943a4036a5630cc154e548626ee297f7628"
     },
     {
       "path": "./appreciation.css",
@@ -286,18 +286,18 @@
     },
     {
       "path": "./anthology.js",
-      "bytes": 38059,
-      "sha256": "bde9c3e2dbb958dad49028738bfdf72eec8bcb24af8ac52be833291c93da95bb"
+      "bytes": 38538,
+      "sha256": "58bd7c10f35be4eb793483c8398a8babf5d38afaecc0d956c0f98b9234bf4fe5"
     },
     {
       "path": "./anthology.css",
-      "bytes": 14106,
-      "sha256": "e6a1e943d1d49e2e4fc4cefe05a99aaaf62806361be1ff6c0dfe9175439c653a"
+      "bytes": 14282,
+      "sha256": "bdc4cb8ae90d78073da3a44db1c898ae99bc943dc62191dca27ef65c5ca571bc"
     },
     {
       "path": "./book.js",
-      "bytes": 35919,
-      "sha256": "8d73fff1fc3f9f082578f226f753231f4b8a25aa6aa4cfc3ad88fca996581b04"
+      "bytes": 35946,
+      "sha256": "a026c61c209de93fe986471a43904621ecd6bd0257cab73b29919372ed69de7b"
     },
     {
       "path": "./book.css",

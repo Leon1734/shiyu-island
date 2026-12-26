@@ -12,8 +12,8 @@
   - 支持文件选择器（导入足迹 JSON、导入画坊草稿）；
   - 通过最小 JS 桥拦截 `blob:` 下载并保存到系统 `Download/ShiyuIsland/`（API 29+ 通过 `MediaStore.Downloads` 写入，低版本写入应用专属下载目录）并弹出提示；
   - 将 `window.print()` 接入 Android `PrintManager`，支持直接打印或另存 PDF；
-  - 内置原生 `TextToSpeech` 中文离线朗读桥（`isTtsReady` / `speak` / `stopSpeak`），配合 `UtteranceProgressListener` 回传播放状态，`onPause` 暂停、`onDestroy` 释放，未就绪时自动回退至 Web Speech API；
-  - 绑定 `setOnApplyWindowInsetsListener` 适配 Android 15（API 35）edge-to-edge 状态栏、导航栏与刘海区安全间距。
+  - 内置原生 `TextToSpeech` 中文离线朗读桥（`isTtsReady` / `speak` / `stopSpeak`），支持轻柔 `0.68×` / 舒缓 `0.80×` / 常速 `0.95×` / 轻快 `1.08×` 四档语速与 `SharedPreferences` 持久化，配合 `UtteranceProgressListener` 回传播放状态，`onPause` 暂停、`onDestroy` 释放，未就绪时自动回退至 Web Speech API；
+  - 绑定 `setOnApplyWindowInsetsListener` 适配 Android 15（API 35）edge-to-edge 状态栏、导航栏与刘海区安全间距，并在设置弹窗提供「Android 15 全面屏安全区留白」实时开关（`isSafeAreaEnabled` / `setSafeAreaEnabled`，`requestApplyInsets()` 即时生效并写入 `shiyu_shell_prefs`）。
 
 ---
 

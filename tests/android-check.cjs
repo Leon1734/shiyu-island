@@ -31,6 +31,13 @@ assert(java.includes('setOnApplyWindowInsetsListener'), 'MainActivity must handl
 assert(java.includes('shouldOverrideUrlLoading'), 'MainActivity must block outbound URL navigation');
 assert(java.includes('/__shiyu/status'), 'MainActivity must answer /__shiyu/status offline');
 assert(java.includes(`\\"version\\":\\"${pkg.version}\\"`), 'MainActivity status version must match package.json');
+assert(java.includes('SharedPreferences') && java.includes('shiyu_shell_prefs'), 'MainActivity must persist shell preferences in SharedPreferences');
+assert(java.includes('isSafeAreaEnabled') && java.includes('setSafeAreaEnabled') && java.includes('requestApplyInsets()'), 'MainActivity must expose toggleable safe area API');
+assert(java.includes('getSpeechRateId') && java.includes('setSpeechRateId'), 'MainActivity must expose persisted speech rate API');
+
+const appJs = fs.readFileSync(path.join(root, 'public', 'app.js'), 'utf8');
+assert(appJs.includes('id="android-safe-area"') && appJs.includes('setSafeAreaEnabled'), 'app.js must wire #android-safe-area toggle');
+assert(appJs.includes('data-speech-rate=') && appJs.includes('speech-rate-preview'), 'app.js must wire 4-speed rate controls and preview');
 
 // Reject unintended external URLs in Java source.
 const urls = java.match(/https?:\/\/[^\s"'\\)]+/g) || [];
@@ -41,4 +48,4 @@ for (const url of urls) {
 // Builder module contract.
 assert.equal(typeof builder.buildApk, 'function', 'build-android.cjs must export buildApk');
 
-console.log('PASS: Android manifest zero-permission policy, synced version, native offline TTS lifecycle, edge-to-edge insets, outbound blocking and build script contract.');
+console.log('PASS: Android manifest zero-permission policy, synced version, native offline TTS lifecycle, toggleable edge-to-edge insets, persisted rate API, outbound blocking and build script contract.');

@@ -1,6 +1,14 @@
 # 诗屿 · 孩子的第一座诗词小岛
 
-面向 2–12 岁儿童与陪伴家长的独立古诗应用。当前为可本地体验的共读版 v0.26.0，不需要账号、API 密钥或安装前端依赖。2–3 岁主要由家长操作与陪玩，较大孩子可自主探索。
+面向 2–12 岁儿童与陪伴家长的独立古诗应用。当前为可本地体验的共读版 v0.27.0，不需要账号、API 密钥或安装前端依赖。2–3 岁主要由家长操作与陪玩，较大孩子可自主探索。
+
+## v0.27：四档微调 TTS 语速、API 35 安全区可切换、启蒙古文 40 篇与 129 篇精编赏析
+
+- **四档微调 TTS 语速与试听（`public/speech.js`、`public/anthology.js`、`public/app.js`）**：基于真实手机反馈，新增轻柔（`0.68×`）、舒缓（`0.80×`，推荐）、常速（`0.95×`）、轻快（`1.08×`）四档语速；精读课、藏书阁详情与设置弹窗均提供切换入口，设置弹窗支持一键试听当前语速且不计入足迹；安卓客户端通过 `SharedPreferences` 持久化所选语速。
+- **Android 15（API 35）安全区可切换设置（`android/`、`public/app.js`）**：`MainActivity.java` 通过原生 `SharedPreferences("shiyu_shell_prefs")` 保存 `safe_area_enabled` 开关（默认开启），设置弹窗新增「Android 15 全面屏安全区留白」开关（`#android-safe-area`），切换后调用 `requestApplyInsets()` 即时生效；保持零权限、`allowBackup="false"` 与 `usesCleartextTraffic="false"`。
+- **启蒙古文扩充至 40 篇，全库达 668 篇（`tools/build_classics.py`、`public/classics-data.js`、`content/classics-provenance.json`）**：在只读上游 `poetry.db`（279,547,904 字节未改动）基础上追加 10 篇经典：`c031`《幼学琼林 · 天文星象（节选）》、`c032`《幼学琼林 · 岁时节令（节选）》、`c033`《观沧海》、《c034`《龟虽寿》、《c035`《童趣》、《c036`《共工触怒不周山》、《c037`《狼》、《c038`《伤仲永》、《c039`《三峡》、《c040`《马说》（共 **40 篇：18 蒙学 + 22 古文**，原有 `c001`–`c030` 不变）。
+- **精编赏析扩至 129 篇，多音字覆盖 45 篇 / 101 处（`public/appreciation.js`、`public/pronunciation.js`）**：新增 `c031`–`c040` 10 篇古文赏析与 20 首高频唐诗宋词（10 唐 + 10 宋）精编赏析，分层统计更新为 `total: 668`、`curatedClassic: 40`、`curatedAnthology: 80`、`curatedLinked: 9`、`curatedTotal: 129`、`guide: 539`（另含 30 首精选课延伸赏析）；新增 `c031/c033/c034/c035/c037/c038/c039/c040` 共 19 处多音字提示，全库覆盖达 **45 篇、101 处（含 23 处 `caution`）**。
+- **验证与安装包**：离线包同步为 `0.27.0/99f9506135cbc084`（50 项资源，`1,465 KB`），`npm test` **22 / 22 组**自动检查全部通过；`npm run build:apk` 产出 `releases/shiyu-island-v0.27.0-android.apk`（`576 KB`，`versionCode 2700`，`apksigner verify` PASS）。详见 `docs/安卓APK打包说明.md` 与 `artifacts/验收记录-v0.27.md`。
 
 ## v0.26：Android 原生离线朗读、Android 15 安全区适配、纸上共读卡赏析解读与 CI
 

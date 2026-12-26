@@ -140,7 +140,7 @@ assert(A.forms.includes('宋词') && A.forms.includes('蒙学') && A.forms.inclu
 
 const authorList = A.authors(allItems);
 assert(authorList.length > 0, 'authors() must return non-empty list');
-assert.equal(authorList.reduce((sum, a) => sum + a.count, 0), 658, 'author counts must sum to 658');
+assert.equal(authorList.reduce((sum, a) => sum + a.count, 0), 668, 'author counts must sum to 668');
 for (let i = 1; i < authorList.length; i++) {
   assert(authorList[i - 1].count >= authorList[i].count, 'authors() must be sorted by descending count');
 }
@@ -204,7 +204,7 @@ assert.equal(tangFiltered.length, 348);
 assert(tangFiltered.every(x => x.collection === '唐诗三百首' && x.id.startsWith('t')));
 assert.equal(songFiltered.length, 280);
 assert(songFiltered.every(x => x.collection === '宋词三百首' && x.id.startsWith('s')));
-assert.equal(classicFiltered.length, 30);
+assert.equal(classicFiltered.length, 40);
 assert(classicFiltered.every(x => x.collection === '启蒙古文' && x.id.startsWith('c')));
 
 const wuyanJueju = A.filter(allItems, { form: '五言绝句' });
@@ -213,10 +213,10 @@ const songCiForm = A.filter(allItems, { form: '宋词' });
 assert.equal(songCiForm.length, 280);
 assert(songCiForm.every(x => x.form === '宋词'));
 const mengxueForm = A.filter(allItems, { form: '蒙学' });
-assert.equal(mengxueForm.length, 16);
+assert.equal(mengxueForm.length, 18);
 assert(mengxueForm.every(x => x.form === '蒙学'));
 const guwenForm = A.filter(allItems, { form: '古文' });
-assert.equal(guwenForm.length, 14);
+assert.equal(guwenForm.length, 22);
 assert(guwenForm.every(x => x.form === '古文'));
 
 const emptyThemeItems = A.filter(allItems, { theme: '综合名篇' });
@@ -232,7 +232,7 @@ const curatedItems = A.filter(allItems, { bucket: 'curated' });
 assert(shortItems.length > 0 && shortItems.every(x => x.lines.length <= 4 && x.bucket === 'short'));
 assert(midItems.length > 0 && midItems.every(x => x.lines.length >= 5 && x.lines.length <= 8 && x.bucket === 'mid'));
 assert(longItems.length > 0 && longItems.every(x => x.lines.length > 8 && x.bucket === 'long'));
-assert.equal(shortItems.length + midItems.length + longItems.length, 658);
+assert.equal(shortItems.length + midItems.length + longItems.length, 668);
 assert.equal(curatedItems.length, 9);
 assert(curatedItems.every(x => Boolean(x.curatedId)));
 
@@ -248,21 +248,21 @@ assert(A.filter(allItems, { query: 'li qing zhao' }).some(x => x.id === 's008' &
 assert(A.filter(allItems, { query: 'ming yue ji shi you' }).some(x => x.id === 's002'));
 assert(A.filter(allItems, { query: 'lou shi ming' }).some(x => x.id === 'c018'));
 
-// paginate() for all (658 -> 28 pages, last 10) & song (280 -> 12 pages, last 16)
+// paginate() for all (668 -> 28 pages, last 20) & song (280 -> 12 pages, last 16)
 assert.equal(A.PAGE_SIZE, 24);
 const page1 = A.paginate(allItems, 1);
 assert.equal(page1.items.length, 24);
 assert.equal(page1.page, 1);
-assert.equal(page1.total, 658);
+assert.equal(page1.total, 668);
 assert.equal(page1.totalPages, 28);
 assert.equal(page1.start, 1);
 assert.equal(page1.end, 24);
 
 const clampedHigh = A.paginate(allItems, 999);
 assert.equal(clampedHigh.page, 28);
-assert.equal(clampedHigh.items.length, 10);
+assert.equal(clampedHigh.items.length, 20);
 assert.equal(clampedHigh.start, 649);
-assert.equal(clampedHigh.end, 658);
+assert.equal(clampedHigh.end, 668);
 
 const songPage1 = A.paginate(songFiltered, 1);
 assert.equal(songPage1.total, 280);
@@ -283,8 +283,8 @@ assert.deepEqual(emptyPage, { items: [], page: 1, totalPages: 1, total: 0, start
 
 // 3. 视图与导出安全校验：gallery(), detail()（含宋词、启蒙古文与 appreciationHtml）, exportCard(), XSS 转义
 const galleryHtml = A.gallery({ items: allItems, state: { page: 1 }, age: '7–9' });
-assert(galleryHtml.includes('收录 658 篇作品（唐诗 348 首 · 宋词 280 首 · 启蒙古文 30 篇）'));
-assert(galleryHtml.includes('第 1 / 28 页 · 共 658 首'));
+assert(galleryHtml.includes('收录 668 篇作品（唐诗 348 首 · 宋词 280 首 · 启蒙古文 40 篇）'));
+assert(galleryHtml.includes('第 1 / 28 页 · 共 668 首'));
 assert(galleryHtml.includes('data-anthology-col="all"'));
 assert(galleryHtml.includes('data-anthology-col="tang"'));
 assert(galleryHtml.includes('data-anthology-col="song"'));
@@ -293,8 +293,8 @@ assert.equal((galleryHtml.match(/class="anthology-card-item"/g) || []).length, 2
 assert(galleryHtml.includes('data-anthology-page="0" disabled'), 'page 1 prev button must be disabled');
 
 const galleryLastHtml = A.gallery({ items: allItems, state: { page: 999 }, age: '2–3' });
-assert(galleryLastHtml.includes('第 28 / 28 页 · 共 658 首'));
-assert.equal((galleryLastHtml.match(/class="anthology-card-item"/g) || []).length, 10);
+assert(galleryLastHtml.includes('第 28 / 28 页 · 共 668 首'));
+assert.equal((galleryLastHtml.match(/class="anthology-card-item"/g) || []).length, 20);
 assert(galleryLastHtml.includes('data-anthology-page="29" disabled'), 'last page next button must be disabled');
 assert(galleryLastHtml.includes('class="anthology-young"'), '2–3 age must show gentle nursery guidance');
 
@@ -304,7 +304,7 @@ assert(gallerySongHtml.includes('data-anthology-col="song" aria-pressed="true"')
 assert.equal((gallerySongHtml.match(/class="anthology-card-item"/g) || []).length, 24);
 
 const galleryClassicHtml = A.gallery({ items: allItems, state: { collection: 'classic', page: 1 }, age: '7–9' });
-assert(galleryClassicHtml.includes('第 1 / 2 页 · 共 30 首'));
+assert(galleryClassicHtml.includes('第 1 / 2 页 · 共 40 首'));
 assert(galleryClassicHtml.includes('data-anthology-col="classic" aria-pressed="true"'));
 assert.equal((galleryClassicHtml.match(/class="anthology-card-item"/g) || []).length, 24);
 
@@ -534,16 +534,20 @@ for (const detailRoute of [
   { page: 'anthology-poem', anthologyId: 's280' },
   { page: 'anthology-poem', anthologyId: 'c001' },
   { page: 'anthology-poem', anthologyId: 'c030' },
+  { page: 'anthology-poem', anthologyId: 'c040' },
 ]) {
   const encodedDetail = R.encode(detailRoute);
   assert.equal(encodedDetail, `#/anthology/${detailRoute.anthologyId}`);
   assert.deepEqual(R.parse(encodedDetail, routeContext), detailRoute);
 }
 
-for (const badHash of ['#/anthology/evil', '#/anthology/t999', '#/anthology/s281', '#/anthology/c031', '#/anthology/t001/extra']) {
+for (const badHash of ['#/anthology/evil', '#/anthology/t999', '#/anthology/s281', '#/anthology/c041', '#/anthology/t001/extra']) {
   const badParsed = R.parse(badHash, routeContext);
   assert.equal(badParsed.error, true, `${badHash} must return error: true`);
 }
+
+const rateDetailHtml = A.detail({ item: A.find(allItems, 't001'), items: allItems, speechRateId: 'gentle' });
+assert(rateDetailHtml.includes('id="anthology-rate"') && rateDetailHtml.includes('value="gentle" selected'));
 
 const dirtyParsed = R.parse('#/anthology?col=evil&form=evil&theme=evil&author=evil&bucket=evil&pg=0', routeContext);
 assert.deepEqual(dirtyParsed, {
@@ -614,4 +618,4 @@ assert(/if\(e\.target\.id==='anthology-export-notes'\)\{anthologyExportNotes=e\.
 // Verify source data immutability
 assert.equal(JSON.stringify({ poems, items, classics }), beforeSnapshot, 'anthology checks must never mutate source data');
 
-console.log('PASS: 658 anthology+classics works (348 Tang + 280 Song + 30 Classics), unique ids & deduplication, strict per-char pinyin alignment, non-empty authorPinyin, 9 curated matches, immutable poems.js, collection/form/authorPinyin filters, Song Ci & classics (蒙学拍手节奏/古文隐藏) detail(+appreciationHtml/#anthology-export-notes)/exportCard(note) CSP/XSS, router col/s001-s280/c001-c030 round-trip and zero footprint/localStorage isolation.');
+console.log('PASS: 668 anthology+classics works (348 Tang + 280 Song + 40 Classics), unique ids & deduplication, strict per-char pinyin alignment, non-empty authorPinyin, 9 curated matches, immutable poems.js, collection/form/authorPinyin filters, Song Ci & classics (蒙学拍手节奏/古文隐藏) detail(+appreciationHtml/#anthology-export-notes/#anthology-rate)/exportCard(note) CSP/XSS, router col/s001-s280/c001-c040 round-trip and zero footprint/localStorage isolation.');
